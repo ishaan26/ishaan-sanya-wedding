@@ -1,5 +1,5 @@
 # Status (2026-12-16)
-Stage: Public again since 2026-12-17 (was private for a short while). The website (only) on public GitHub, from Invite-Site/deploy: thesakshamgoel/ishaan-sanya-wedding. Live on ishaan-sanya-wedding.in (home and seven invites, Cocktail included). Owner: producer (main session, Opus).
+Stage: Public again since 2026-12-17 (was private for a short while). Full project on public GitHub (thesakshamgoel/ishaan-sanya-wedding, repo = 03 Projects); a push to main publishes via Vercel: thesakshamgoel/ishaan-sanya-wedding. Live on ishaan-sanya-wedding.in (home and seven invites, Cocktail included). Owner: producer (main session, Opus).
 Done: new hands, steady wreath, "Come celebrate with us", grander Wedding card on blush, highlight on the next function, link previews.  Computer view: wreath edges and gold frame no longer flicker. Music plays by default, or from the first touch where the browser blocks it. Hard strip at the sleeve end fixed (seen on the user computer, not reproduced here).
 Newest: flat floral border round the tall card on computers; invite buttons change smoothly (both live). In progress: nothing. Blocked: nothing.
 Next: the user's comments on the hands and the Wedding card.

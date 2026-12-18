@@ -130,3 +130,8 @@
 2026-12-18  GitHub repo now holds only the website (contents of Invite-Site/deploy, 487 files: pages, art, songs, fonts, calendar, vercel.json), byte for byte the
             same as what is live. Invite-Site/deploy is now its own git folder linked to the repo; 03 Projects keeps its local git but is no longer linked.
             The first upload (code) stays in the repo's history. Token and .vercel are ignored.
+
+2026-12-18  GitHub repo now holds the full project for Saksham's brother: source, tools, art scripts, invite source pictures, built site and a start-here
+            README; backups, old festive versions, node_modules and the Vercel token stay out. Tested from a fresh download: live folder identical to the
+            site, install works, rebuilding Haldi gives identical files, full check 0 errors. Vercel project linked to the repo (root folder
+            Invite-Site/deploy): a push to main now publishes the site.
