@@ -1,0 +1,9 @@
+import { createRequire } from 'module'; import path from 'path'; import { pathToFileURL } from 'url';
+const pp = createRequire(pathToFileURL(path.resolve('../Haldi-Film/package.json')))('puppeteer-core'), b = await pp.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: true, args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] });
+for (const [n, mb, cpu] of [['fast', 0, 1], ['10 Mbps, 4x slower phone', 10, 4], ['3 Mbps', 3, 4], ['1 Mbps', 1, 4]]) {
+  const c = await b.createBrowserContext(), g = await c.newPage(); let by = 0, e = 0; await g.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true }); g.on('pageerror', () => e++); const d = await g.createCDPSession(); await d.send('Network.enable'); d.on('Network.loadingFinished', x => by += x.encodedDataLength);
+  if (mb) await d.send('Network.emulateNetworkConditions', { offline: false, latency: 80, downloadThroughput: mb * 125000, uploadThroughput: 125000 }); await d.send('Emulation.setCPUThrottlingRate', { rate: cpu });
+  const t = Date.now(); await g.goto('https://ishaan-sanya-wedding.in/', { waitUntil: 'domcontentloaded', timeout: 60000 }); await g.waitForFunction(() => !document.documentElement.classList.contains('load'), { timeout: 60000 }); const t1 = Date.now() - t, k = by; 
+  const J = await g.evaluate(async () => { let l = performance.now(), w = [], y = 0; await new Promise(r => { const f = t => { w.push(t - l); l = t; scrollTo(0, y += 14); y < 5200 ? requestAnimationFrame(f) : r(); }; requestAnimationFrame(f); }); w.sort((a, b) => a - b); return [w[w.length >> 1], w[w.length * .95 | 0], w.at(-1)].map(x => +x.toFixed(1)); });
+  console.log(n, '| hands held after', t1, 'ms |', k >> 10, 'KB | frame ms while scrolling, middle / 95% / worst', J.join(' / '), '| errors', e); await c.close();
+} await b.close(); process.exit();

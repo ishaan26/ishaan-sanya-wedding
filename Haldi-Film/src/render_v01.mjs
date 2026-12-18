@@ -1,0 +1,12 @@
+// node src/render.mjs <width> <sub> <outfile|dir> [frames a,b,c | all]
+import p from 'puppeteer-core';import fs from 'fs';import http from 'http';import path from 'path';import{fileURLToPath}from'url';import{spawn}from'child_process';
+const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..'),[w,sub,out,fr]=process.argv.slice(2),MT={'.js':'text/javascript','.html':'text/html','.json':'application/json','.png':'image/png'};
+const sv=http.createServer((q,r)=>{const f=path.normalize(path.join(root,decodeURIComponent(q.url.split('?')[0])));if(!f.startsWith(root)||!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':MT[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)}).listen(0,'127.0.0.1');
+await new Promise(r=>sv.on('listening',r));
+const b=await p.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true,protocolTimeout:600000,args:['--enable-gpu','--use-angle=d3d11','--ignore-gpu-blocklist','--force_high_performance_gpu']});
+const g=await b.newPage();g.on('pageerror',e=>console.log('ERR',e.message));g.on('console',m=>['error','warn'].includes(m.type())&&console.log(m.text().slice(0,600)));
+await g.goto(`http://127.0.0.1:${sv.address().port}/src/film.html?w=${w}`);await g.waitForFunction('window.READY',{timeout:180000});
+const list=!fr||fr=='all'?[...Array(450).keys()]:fr.split(',').map(Number),vid=/\.(mp4|mov)$/.test(out);let ff;
+if(vid){ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-c:v','mjpeg','-r','30','-i','-','-vf','scale=in_range=pc:in_color_matrix=bt601:out_range=tv:out_color_matrix=bt709,format=yuv420p','-c:v','libx264','-preset',+w>1080?'slow':'medium','-crf',+w>1080?'15':'17','-profile:v','high','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-color_range','tv','-movflags','+faststart',out],{stdio:['pipe','inherit','inherit']})}else fs.mkdirSync(out,{recursive:true});
+const t0=Date.now();for(const[n,i]of list.entries()){const d=Buffer.from((await g.evaluate((i,s)=>shot(i,.98,s),i,+sub)).split(',')[1],'base64');if(vid){if(!ff.stdin.write(d))await new Promise(r=>ff.stdin.once('drain',r))}else fs.writeFileSync(`${out}/${String(i).padStart(4,'0')}.jpg`,d);if(n%50==49)console.log(n+1,((Date.now()-t0)/1000).toFixed(0)+'s')}
+if(vid){ff.stdin.end();await new Promise(r=>ff.on('close',r))}console.log('done',((Date.now()-t0)/1000).toFixed(1)+'s');await b.close();sv.close();

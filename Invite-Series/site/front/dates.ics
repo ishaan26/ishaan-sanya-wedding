@@ -1,0 +1,73 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ishaan and Sanya//Invites//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Ishaan & Sanya
+BEGIN:VEVENT
+UID:vyah@ishaan-sanya-wedding.in
+DTSTAMP:20261216T000000Z
+DTSTART:20270203T060000Z
+DTEND:20270203T103000Z
+SUMMARY:Vyah Hath\, Ishaan's wedding
+LOCATION:House no. 1155\, Sector 7\, Panchkula
+DESCRIPTION:11:30 AM onwards. https://ishaan-sanya-wedding.in/vyah/
+END:VEVENT
+BEGIN:VEVENT
+UID:bhajan@ishaan-sanya-wedding.in
+DTSTAMP:20261216T000000Z
+DTSTART:20270204T120000Z
+DTEND:20270204T150000Z
+SUMMARY:Bhajan Sandhya\, Ishaan's wedding
+LOCATION:The Lalit\, IT Park\, Chandigarh
+DESCRIPTION:5:30 to 8:30 PM. https://ishaan-sanya-wedding.in/bhajan/
+END:VEVENT
+BEGIN:VEVENT
+UID:haldi@ishaan-sanya-wedding.in
+DTSTAMP:20261216T000000Z
+DTSTART:20270205T060000Z
+DTEND:20270205T103000Z
+SUMMARY:Haldi\, Ishaan's wedding
+LOCATION:Alba\, Sector 5\, Panchkula
+DESCRIPTION:11:30 AM onwards. https://ishaan-sanya-wedding.in/haldi/
+END:VEVENT
+BEGIN:VEVENT
+UID:cocktail@ishaan-sanya-wedding.in
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Cocktail & Ring Ceremony\, Ishaan's wedding
+LOCATION:The Palace of Jewels\, Opp. Reliance petrol pump\, Ferozpur Road
+ \, Ludhiana
+DESCRIPTION:Time to be announced. https://ishaan-sanya-wedding.in/cocktai
+ l/
+END:VEVENT
+BEGIN:VEVENT
+UID:saant@ishaan-sanya-wedding.in
+DTSTAMP:20261216T000000Z
+DTSTART:20270208T050000Z
+DTEND:20270208T093000Z
+SUMMARY:Saint\, Ishaan's wedding
+LOCATION:House no. 1155\, Sector 7\, Panchkula
+DESCRIPTION:10:30 AM onwards. https://ishaan-sanya-wedding.in/saant/
+END:VEVENT
+BEGIN:VEVENT
+UID:music@ishaan-sanya-wedding.in
+DTSTAMP:20261216T000000Z
+DTSTART:20270208T143000Z
+DTEND:20270208T203000Z
+SUMMARY:Musical Night\, Ishaan's wedding
+LOCATION:Ziva Hall\, Noura Resort & Villas\, Dera Bassi
+DESCRIPTION:8 PM onwards. https://ishaan-sanya-wedding.in/music/
+END:VEVENT
+BEGIN:VEVENT
+UID:wedding@ishaan-sanya-wedding.in
+DTSTAMP:20261216T000000Z
+DTSTART:20270209T143000Z
+DTEND:20270209T213000Z
+SUMMARY:Wedding of Ishaan & Sanya
+LOCATION:The Palace Banquet Hall\, Near Ramgarh Fort\, Ramgarh–Derabass
+ i Road
+DESCRIPTION:8 PM onwards. https://ishaan-sanya-wedding.in/wedding/
+END:VEVENT
+END:VCALENDAR
