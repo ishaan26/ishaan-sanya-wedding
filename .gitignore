@@ -1,10 +1,5 @@
-# never published
+.vercel
+.env*
 .env
 .env.*
-**/.vercel/
-**/node_modules/
-**/__pycache__/
-*.bak*
-# backups, scratch and earlier versions of the work
-**/work/
-Invite-Site/private/
+.vercel/
