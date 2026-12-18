@@ -75,6 +75,8 @@ Cocktail start time (page says "Time to be announced"), Google Maps link for The
 
 ## Not in this repo
 
+These are in the shared Google Drive folder, with a READ ME that says where each goes: https://drive.google.com/drive/folders/1qwgGNdo2pgWZ59frNpLCXpoSmCSap9Gq (songs, hands frames, storyboards, backups, old festive versions).
+
 - Original song files (cover versions, see `docs/CREDITS.md`): `Invite-Series/tools/songs.py` expects them in the folder that contains this repo. The cut songs the site plays are already in `Invite-Series/site` and `Invite-Site/deploy`.
 - Rendered frame sequences, the old festive versions, backups, family photos and films: on Saksham's computer.
 - The Vercel login token: never commit one. `.gitignore` keeps `.env*` and `.vercel/` out.
