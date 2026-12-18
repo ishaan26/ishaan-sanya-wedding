@@ -57,7 +57,7 @@ Invitation ids end in 2 inside the project (`vyah2`, `bhajan2`, `haldi2`, `cockt
 - **Rebuild one invitation** (from `Invite-Series`): `node tools/words.mjs <id>`, `python tools/pack.py <id>`, `python tools/page.py <id>`, `node tools/build.mjs`, `python tools/thumbs.py <id>`.
 - **Home page:** layout `tools/front.html` and `tools/front.css`, behaviour `src/front.js`; build `node tools/front.mjs`.
 - **Check before publishing:** `node tools/endcheck.mjs <out> <id>` (every stop of one invite as pictures, errors counted), `node tools/frontcheck.mjs <out>` (home page), `node tools/pc.mjs <out> 1920 1080 <id>` (computer screen), `node tools/buttons.mjs <out> <id>` (buttons change smoothly). Look at the pictures; a passing count is not enough.
-- **Publish:** `python tools/deploy.py` (copies the built site into `Invite-Site/deploy`), then commit and push to this repo. If the Vercel project is linked to this repo, the push goes live by itself within a minute; otherwise run `vercel deploy --prod --yes` inside `Invite-Site/deploy` (needs access to the Vercel project, ask Saksham).
+- **Publish:** `python tools/deploy.py` (copies the built site into `Invite-Site/deploy`), then commit and push to `main`. Vercel publishes `Invite-Site/deploy` from `main` by itself in under a minute; check the site afterwards. To push you need write access to this repo (ask Saksham). Do not run `vercel deploy` inside `Invite-Site/deploy`: the project now publishes only from GitHub.
 
 ## Rules the family agreed (do not undo without asking)
 

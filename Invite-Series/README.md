@@ -10,7 +10,7 @@ Live at ishaan-sanya-wedding.in: home page at `/`, invites at `/vyah`, `/bhajan`
    The old home page is kept in `work/v07_before_ivory`; `tools/home.mjs`, `homecheck`, `ring`, `tune`, `notap` and `homeward` belong to it.
 4. How each invite opens and moves is set by `cover`, `moves` and `end` in `src/functions.js`; the effects are in `src/covers.js`. `node tools/seams.mjs <out>` proves no move starts or ends with a jump.
 5. Checks: `node tools/walk.mjs <out> 390 844 /<function>/`, `node tools/check.mjs <out> <function>`, `node tools/homecheck.mjs <out>` (plays seven different days).
-6. Go live: `python tools/deploy.py`, then `vercel deploy --prod` inside `../Invite-Site/deploy`. Do not use Invite-Site's own deploy.py alone: it points `/` back to Haldi.
+6. Go live: `python tools/deploy.py`, then commit and push to `main` (Vercel publishes `Invite-Site/deploy` from GitHub). Do not use Invite-Site's own deploy.py alone: it points `/` back to Haldi.
 
 **Songs:** start times and the 0.5 s fade are in `tools/songs.py`; it cuts all six from the files in the main folder, Haldi's included. Then pack, page, deploy.
 **Hands (home page):** `../Invite-Art/README.md` says how they are drawn, then `python tools/fronthands.py <folder with i000 to i323>`. The older rendered hands: `../Invite-Art/hands.py` and `tools/hands.py`. `tools/hero.py` packs the lantern, lamp, garland, palace and card covers.
@@ -21,7 +21,7 @@ Live at ishaan-sanya-wedding.in: home page at `/`, invites at `/vyah`, `/bhajan`
 
 **Home extras:** `node tools/smooth.mjs [url]` measures how evenly the cards move. `tools/front.mjs` also writes `site/front/dates.ics`. Wedding sample: words `node tools/words.mjs wedding2`, checks `node tools/endcheck.mjs <out> wedding2 [w] [h]`.
 
-**Ivory invites (live since 16 December 2026):** ids end in 2 (`vyah2`, `bhajan2`, `haldi2`, `saant2`, `music2`, `wedding2`, `cocktail2`) and are published without the 2; `NEW` in `tools/deploy.py` lists them. Build one: `node tools/words.mjs <id>`, `python tools/pack.py <id>`, `python tools/page.py <id>`, `node tools/build.mjs`, `python tools/thumbs.py <id>`. Check: `node tools/endcheck.mjs <out> <id> [w] [h]`. Publish: `python tools/deploy.py`, then `vercel deploy --prod` in `../Invite-Site/deploy`.
+**Ivory invites (live since 16 December 2026):** ids end in 2 (`vyah2`, `bhajan2`, `haldi2`, `saant2`, `music2`, `wedding2`, `cocktail2`) and are published without the 2; `NEW` in `tools/deploy.py` lists them. Build one: `node tools/words.mjs <id>`, `python tools/pack.py <id>`, `python tools/page.py <id>`, `node tools/build.mjs`, `python tools/thumbs.py <id>`. Check: `node tools/endcheck.mjs <out> <id> [w] [h]`. Publish: `python tools/deploy.py`, then commit and push to `main`.
 
 **Link previews:** `python tools/thumbs.py <id or home>` draws the 1200x630 picture (the words stay in the middle 600 px, so a square crop still reads). `tools/deploy.py` writes the tags and adds `?v=` to the picture address, so apps fetch a new one when it changes. **Wedding card on the home page:** `../Invite-Art/wedding_card.py <out> 64`. `node tools/cards.mjs <out>` takes pictures of the next card and the Wedding card at five sizes.
 
