@@ -1,5 +1,18 @@
-.vercel
-.env*
+# never published: logins and tokens
 .env
 .env.*
-.vercel/
+**/.vercel/
+# downloaded libraries (npm install brings them back) and caches
+**/node_modules/
+**/__pycache__/
+*.bak*
+# backups of earlier versions, the older festive invites and a build leftover: kept on the owner's PC only
+Invite-Series/work/v[0-9][0-9]*/
+Invite-Series/work/vyah/
+Invite-Series/work/bhajan/
+Invite-Series/work/music/
+Invite-Series/work/saant/
+Invite-Series/work/wedding/
+Invite-Series/work/app.js
+# the "this page is private" holding page
+Invite-Site/private/

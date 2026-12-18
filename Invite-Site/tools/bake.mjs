@@ -1,0 +1,28 @@
+// Bakes the palace layers, card cover and curtain to work/*.png. Drawing functions come from the film project.
+import {createRequire} from 'module';import fs from 'fs';import path from 'path';import {fileURLToPath,pathToFileURL} from 'url';
+const here=path.dirname(fileURLToPath(import.meta.url)),film=path.join(here,'../../Haldi-Film'),out=path.join(here,'../work');
+const p=createRequire(pathToFileURL(film+'/package.json'))('puppeteer-core');
+const b=await p.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true,protocolTimeout:300000,args:['--allow-file-access-from-files','--hide-scrollbars']});
+const g=await b.newPage();await g.goto(pathToFileURL(film+'/src/art.html').href+'?s=77');
+const src=fs.readFileSync(film+'/src/bake.mjs','utf8').replace(/\r/g,''),s0=src.indexOf('await g.evaluate(`\nwindow.DEF')+18,s1=src.indexOf('`);\nconst W=');
+await g.evaluate(new Function('return `'+src.slice(s0,s1)+'`')());
+const meta={},snap=async(name,js,[x,y,w,h],k=1)=>{await g.setViewport({width:w,height:h,deviceScaleFactor:k});
+ await g.evaluate(`(()=>{H='';${js};F.innerHTML=H;F.style.cssText='overflow:visible;position:absolute;left:${-x}px;top:${-y}px;width:1080px;height:1920px';document.body.style.height='auto';document.body.style.background='transparent'})()`);
+ await new Promise(r=>setTimeout(r,300));await g.screenshot({path:`${out}/${name}.png`,omitBackground:true});meta[name]=[x,y,w,h];console.log(name)};
+const W=[-180,-900,1440,3140],Q=.75;
+await snap('w1',`WG(DM,'#A62F1C',.6,[70,1010,640,235,2300,4,0],1)`,W,Q);
+await snap('w2',`WG(RUST,'#D9701F',.5,[110,970,640,270,2300,4,0],.9)`,W,Q);
+await snap('w3',`WG(TUR,'#CF7C06',.55,[60,1020,610,170,2300,4,70],1)`,W,Q);
+await snap('w4',`WG(EM,'#2F7357',.65,[58,1022,620,180,2300,4,70],1)`,W,Q);
+await snap('w4b',`WG(TUR,'#CF7C06',.5,[118,962,690,290,2300,4,0],.8)`,W,Q);
+await snap('w5',`WG('#8C1246','#BF3A72',.6,[58,1022,620,180,2300,4,70],1)`,W,Q);
+await snap('w5b',`WG(RUST,'#D9701F',.5,[118,962,690,290,2300,4,0],.8)`,W,Q);
+await snap('bg',`svg(FLT+'<rect x="-660" y="-640" width="2400" height="3200" fill="#FFF3D4"/><rect x="-660" y="-640" width="2400" height="3200" filter="url(#wash)" opacity=".45"/>');mandala(540,900,620,'#E9BE62',.42)`,W,.6);
+await snap('bg4',`svg(GOLD+'<rect x="-660" y="-640" width="2400" height="3200" fill="'+DM+'"/>'+BT('#A62F1C',.6,1.1));mandala(540,960,880,'#D9A33A',.55);svg('<circle cx="540" cy="960" r="448" fill="url(#au)"/><circle cx="540" cy="960" r="412" fill="#FFF0C6"/><circle cx="540" cy="960" r="396" fill="none" stroke="#D9870F" stroke-width="3"/>')`,[-180,-320,1440,2560],.9);
+await snap('stairs',`svg(GOLD+'<rect x="-250" y="1640" width="1580" height="1500" fill="#E7BE76"/>');ST(1660,2,-500,0,120);svg('<rect x="-250" y="1900" width="1580" height="1240" fill="#F3D9A2"/><rect x="-250" y="1900" width="1580" height="8" fill="url(#au)"/>')`,[-250,1640,1580,1500],.6);
+await snap('curtain',`svg(GOLD+'<rect x="0" y="0" width="1080" height="1920" fill="#FFF0C9"/>'+BT('#E9C273',.5,.62)+'<g fill="none" stroke="url(#au)"><path d="M531 0V560M549 0V560M531 960V1920M549 960V1920" stroke-width="6"/><path d="M517 0V560M563 0V560M517 960V1920M563 960V1920" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 18"/></g>')`,[0,0,1080,1920],.8);
+await snap('ground',`svg(FLT+'<rect x="-660" y="-640" width="2400" height="3200" fill="#6A1212"/>'+BT('#7E1C16',1,1))`,[-460,-340,2000,2600],.7);
+await snap('liner',`svg(GOLD+'<rect x="-660" y="-640" width="2400" height="3200" fill="#FFF1D2"/>'+BT('#DDAE55',.8,.8))`,[-40,70,1160,1780],.7);
+const panel=(x)=>`<g transform="translate(${x} 0)"><rect x="34" y="620" width="390" height="1080" fill="none" stroke="url(#au)" stroke-width="7"/></g>`;
+await snap('cover',`const A1=arch(96,984,640,250,1760,4),A2=arch(150,930,660,330,1706,4);svg(GOLD+'<rect x="20" y="100" width="1040" height="1720" fill="#6A1212"/>'+BT('#8E2418',1,1)+'<rect x="40" y="120" width="1000" height="1680" fill="none" stroke="url(#au)" stroke-width="10"/><rect x="58" y="138" width="964" height="1644" fill="none" stroke="#E9C46A" stroke-width="3"/><path d="'+A1+'Z" fill="#7A1414" stroke="url(#au)" stroke-width="16"/><path d="'+A2+'Z" fill="#8E1B14" stroke="url(#au)" stroke-width="7"/><path d="'+A1+'" fill="none" stroke="#FBE3A0" stroke-width="0"/>'+ROS(150,232,66)+ROS(930,232,66)+Array.from({length:79},(_,i)=>'<circle cx="524" cy="'+(140+i*21)+'" r="5" fill="#FBE3A0"/><circle cx="556" cy="'+(140+i*21)+'" r="5" fill="#FBE3A0"/>').join(''));mandala(540,1010,330,'#F0CB70',1);svg(GOLD+'<g>'+ROS(540,1010,120)+'</g>'+[[300,1480],[780,1480]].map(([x,y])=>ROS(x,y,92)).join('')+'<path d="M540 100V1820" stroke="#3d0808" stroke-width="5"/>')`,[20,100,1040,1720]);
+fs.writeFileSync(out+'/meta.json',JSON.stringify(meta));await b.close();

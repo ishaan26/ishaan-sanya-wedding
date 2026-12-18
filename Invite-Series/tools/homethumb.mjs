@@ -1,0 +1,5 @@
+// node tools/homethumb.mjs : the home page's own share picture, 1200 x 630
+import { createRequire } from 'module'; import path from 'path'; import { fileURLToPath, pathToFileURL } from 'url';
+const here = path.dirname(fileURLToPath(import.meta.url)), pp = createRequire(pathToFileURL(path.join(here, '../../Haldi-Film/package.json')))('puppeteer-core');
+const b = await pp.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: true, args: ['--allow-file-access-from-files'] }), g = await b.newPage(); await g.setViewport({ width: 1200, height: 630 });
+await g.goto(pathToFileURL(path.join(here, '../site/index.html')).href); await g.waitForFunction(() => window.frontReady); await new Promise(r => setTimeout(r, 1500)); await g.click('#begin'); await new Promise(r => setTimeout(r, 4500)); await g.addStyleTag({ content: '#see,#music,#count{display:none!important}h1{font-size:7.4vh!important}' }); await g.screenshot({ path: path.join(here, '../site/front/thumb.jpg'), type: 'jpeg', quality: 88 }); await b.close(); console.log('home thumb');

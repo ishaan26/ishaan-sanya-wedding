@@ -1,0 +1,132 @@
+2026-12-15  Storyboard v1: 5 rough frames (Design/storyboard_v1.png).
+2026-12-15  Storyboard v2: richer layered design, arches, block-print walls, 3-depth petal shower and confetti,
+            flower rangoli ending with "Join us for the Haldi, Alba, 5 February 2027" (Design/Storyboard_v2).
+            Transparent cutouts made from the illustrations (04 GFX/Cutouts). Originals untouched.
+2026-12-15  Storyboard v3: all couple artwork removed, Sanya's name and "I & S" monogram removed (not at this function).
+            Title is now "Ishaan's Haldi". Thali, kalash and family procession are the heroes (Design/Storyboard_v3).
+2026-12-15  Storyboard v4: cut to 15 s, palace look using the new Haldi decor images (Design/Storyboard_v4_15s).
+            First PDF and JPG invite, with a tappable map link in the PDF (07 Exports/02 Cuts).
+2026-12-15  Film v01: 15 s, 2160x3840, 30 fps, with the Ranjha flute cover starting at 16.55 s of the track.
+            4K master and a smaller WhatsApp copy in 07 Exports/02 Cuts. Source in 03 Projects/Haldi-Film.
+2026-12-15  Film v02: camera sway, dips, reversals and prop bounce removed; three longer glides; 4K master now 60 fps;
+            song starts at 17.05 s of the track (was 16.55). v01 files and source kept (src/film_v01.js).
+2026-12-15  Film v03: new wedding opening (Palace Banquet Hall, 9 February, painted couple art), "The celebrations Begin",
+            "Followed by lunch" added. Now 24.5 s. 4K60 and WhatsApp copies in 07 Exports/02 Cuts.
+2026-12-15  Invite PDF and JPG v02: "Followed by lunch" added.
+2026-12-15  Interactive Haldi invite v01 (03 Projects/Invite-Site): sculpted 3D envelope, wax seal that cracks, card that opens
+            like palace doors, scroll journey, haldi you rub off to find the date, countdown, directions, calendar, Ranjha music.
+2026-12-15  Interactive Haldi invite v02: marigold loader that blooms while the card loads, then the envelope slides in and the
+            wax seal stamps down on the same spot. v01 kept in 03 Projects/Invite-Site/work (site_v01, src_v01).
+2026-12-15  Interactive Haldi invite v03: page scrolling removed. One swipe, wheel turn, arrow key or Back / Next press plays one
+            scripted glide to the next or previous section. Words are cut by the doors, curtain and flower iris, so no blank moments.
+            New things to touch: dhol, garland bells, flower bowl, parasols, petal trail, rangoli that spins. Music button moved to
+            the top right. "11:30 AM onwards" added to the last section. Built files and source saved as work/site_v03, work/src_v03.
+2026-12-15  Interactive Haldi invite v04: "Tap..." and "Spin..." buttons removed (the objects still respond), Back and Next smaller,
+            words no longer show behind the loader, loader petals no longer stall, camera holds still while the haldi is rubbed,
+            rubbing sound and bells added. Hosted on Vercel for ishaan-sanya-wedding.in, invite at /haldi. Saved as work/site_v04, src_v04.
+2026-12-15  Storyboard v1 for Vyah Haath, Bhajan Sandhya, Saint and Musical Night (Design/Series_Storyboard_v1), plus one image prompt.
+            ishaan-sanya-wedding.in is live with the Haldi invite at /haldi.
+2026-12-15  Storyboard v2 in 3D for Vyah Hath, Bhajan Sandhya, Saant, Musical Night and the Wedding (Design/Series_Storyboard_v2_3D):
+            an opening frame and a date frame each, 1080x1920, rendered in Blender from 03 Projects/Invite-Art. The flat v1 is kept.
+2026-12-15  Couple pictures removed from all function invites. Storyboard v3 (Design/Series_Storyboard_v3_3D): harmonium and tabla in
+            Bhajan Sandhya, an empty flower mandap with two thrones in the Wedding. v2 kept.
+2026-12-15  Interactive Bhajan Sandhya invite v01 (03 Projects/Invite-Series): lotus loader, carved doors, diyas that light the date,
+            venue, rangoli ending. Darker dusk sky so the title reads clearly; petals never pass over words. Not on the domain yet.
+2026-12-15  Interactive invites for Vyah Hath, Saant, Musical Night and the Wedding, each with its own loader, doors, way of finding the
+            date and ending. Home page with a hands-held loader and a card for all six functions; the next one leads with a countdown,
+            a current one says "Happening now", finished ones fold into "Already celebrated". Buttons and countdown moved up in every venue
+            scene. All live on ishaan-sanya-wedding.in (/, /vyah, /bhajan, /saant, /music, /wedding; /haldi unchanged).
+2026-12-16  Every invite now opens, moves, is framed and ends in its own way (list in Design/rules.md). New 3D pictures in
+            Invite-Art/openings.py, new openings and transitions in Invite-Series/src/covers.js. Previous version kept in
+            Invite-Series/work/v02. Home page: painted hands removed, two garlands close round the names instead; cards redrawn to match.
+            Pictures now carry a version in their address, so returning guests never see old ones. All live on the domain. /haldi unchanged.
+2026-12-16  Film v04: the painted couple in the wedding opening is replaced by a flower mandap. Everything else, music included, is the
+            same as v03. 4K60 and WhatsApp copies in 07 Exports/02 Cuts; v03 kept, its source in Haldi-Film/v03-src.
+2026-12-16  Home page rebuilt: dusk palace, two 3D hands that meet as the loader, one full card per function that opens its own way.
+            "Saant" is now spelled "Sant" (/sant also works), mangodi became laddoos, every function has its own song.
+2026-12-16  Hands rendered again at full size, 60 pictures a second, played as a see-through video. Songs fade in over 0.5 s on all six
+            invites. Home button on all six. Wedding: a rose garland now drops over the title and you pass through it to the date.
+            Vyah Hath: the 3 in laddoos is redrawn and builds itself in one go from one tap. Favicon added.
+            Phone stutter: card covers are one canvas each instead of about 130 moving pieces, phones get their own lighter pictures (m/),
+            empty parts of pictures are not drawn, Haldi no longer draws its table when it is hidden, sharpness adapts faster.
+            Version before this round: Invite-Series/work/v04_before_varmala.
+2026-12-16  Home page: the flower ring no longer jumps 1.6 degrees when the loader ends (its sway starts from upright).
+2026-12-16  Home button no longer cuts: the invite's own colour closes over, its song fades, and the home page opens out of that colour.
+            Home page song: Apna Bana Le flute cover from 0:06, about 8 dB quieter than the invites, with a pause button; it fades out
+            when a card opens and carries on where it was on return. The flower ring now turns slowly behind the hands, speeding up
+            gently over 4 seconds from standing still (this replaces the sway). Version before: Invite-Series/work/v05_before_home.
+2026-12-16  Home page song now plays from the moment the page opens. Where the browser blocks sound, the names appear with "Tap to begin";
+            that tap starts the song and the hands together. With no tap, the hands come in by themselves after 7 seconds.
+            Version before: Invite-Series/work/v06_before_tapstart.
+2026-12-16  New design direction, storyboard only, nothing live changed: the user found the look too much like Diwali or Lohri. Ivory palace
+            direction, one world per function, four frames each, in Design/Series_Storyboard_v4_Ivory. New 3D: Invite-Art/ivory.py,
+            boards_kit.py, boards.py, boards2.py. Sheets: Invite-Series/tools/boards.mjs. Waiting for approval.
+2026-12-16  Storyboard v5 (Design/Series_Storyboard_v5_Ivory_colours), colours as asked: Vyah Hath orange and beige with a little red, Bhajan
+            Sandhya purple, Haldi with pink, Musical Night all gold (no green), Wedding in light beige. Sant unchanged. v4 and its source kept.
+2026-12-16  New home page in the ivory palace look, storyboard and working prototype only, nothing live changed. Cards move sideways like the
+            linked reel: one large card, neighbours either side, swipe, arrows or dots, opens on the next function. Hands redone as a 2D
+            drawing (132 frames): simulated sleeves and dupatta, bent wrists, fingertips land first, thumb last, almond nails. A tap goes
+            through the wreath into the palace. Design/Home_Storyboard_v1_Ivory; code in 03 Projects/Invite-Home-Ivory and
+            Invite-Art/hold.py, ink2.py. Waiting for approval.
+2026-12-16  New ivory home page is live at ishaan-sanya-wedding.in, with its song, 60 fps drawn hands (264 frames) and the colour that closes over on
+            the way to an invite and opens on the way back. Crest no longer stretched on phones; sideways phones get their own layout.
+            /sant now really leads to /saant (it was a "not found" page). The six invites are still the old look. Version before:
+            Invite-Series/work/v07_before_ivory.
+2026-12-16  The function is now written "Saint" everywhere a guest sees it: home card, invite title and closing, browser title, share picture. Live.
+            The address stays /saant; /sant and /saint lead there too. Files before: Invite-Series/work/v08_before_saint.
+
+2026-12-16  Home page, second round, live: carved palace (Invite-Art/palace.py), smoother opening (hands fade first, then one 3 s move through the
+            wreath), smoother cards (place, turn and depth are smooth curves, taps ease in and out, cards deal in once), "Latest" on the nearest
+            function, live countdown in the sky, "Add all to calendar" (one file with all six, or Google one by one) and "All directions".
+            I & S joined into one monogram (Invite-Art/logo.py) on the opening and in the tab icon. Files before: Invite-Series/work/v09_before_palace.
+            Four more creative logo ideas drawn, not used yet: Invite-Art/logo/ideas_v1.png.
+
+2026-12-16  All six invites are live in the approved ivory look (Vyah Hath, Bhajan Sandhya, Haldi, Saint, Musical Night, Wedding), each with its own opening,
+            moves and ending: silk and the opening front door for Vyah Hath, lotus and moon for Bhajan Sandhya, two-colour curtains and a flower wipe for
+            Haldi, leaves and flower rings for Saint, mirror tiles and record for Musical Night. Words blur in and out. Home cards, buttons and dialogs have
+            Apple-style corners with outside = inside + padding. Versions before: Invite-Series/work/v10_before_ivory_invites.
+            New mark: one "&" whose heavy stroke is an S and whose bowl holds the I (Invite-Art/logo_amp.py, logo/amp.svg, amp.png). It is on the home
+            opening, tab icons, Wedding loader and Wedding doors. Mark before: Invite-Series/work/v11_before_new_logo.
+
+2026-12-16  Saint: faded yellow added at the user's request. Butter-yellow walls and floor, yellow and white roses in the strings, wreath, doorway, the 8 and the
+            closing rings, yellow petals, yellow loader and home card; banana leaves and the door stay green, arches ivory. Live.
+            Version before: Invite-Series/work/v12_before_yellow_saint.
+
+2026-12-16  New function: Cocktail, Saturday 6 February 2027, The Palace of Jewels, opp. Reliance petrol pump, Ferozpur Road, Ludhiana. Song O Rangrez from 1:24.
+            Storyboard drawn (Design/Cocktail_Storyboard_v1; pictures from Invite-Art/boards3.py). Waiting for approval and the start time. Not built, not live.
+2026-12-16  Cocktail storyboard v2: now "Cocktail & Ring Ceremony". Two rings on a velvet cushion in the hall, the way to the date goes through a ring, and a fifth
+            frame (ending) with both rings linked round the last words. Design/Cocktail_Storyboard_v2_Rings. Waiting for approval.
+
+2026-12-16  Cocktail & Ring Ceremony invite built and live at /cocktail (softer red, diamond rings, O Rangrez from 1:24). New "Open invitation" button, Apple-style
+            corners everywhere, and "With Regards, Anu & Rajesh Goel" at the end of each invite.
+2026-12-16  Home page, third round, live: hands redrawn (Invite-Art/handskin.py, hold.py, ink2.py; 324 frames): fuller thumbs, better proportions, smooth wrist, fewer
+            lines, her mehndi and rings; his thumb lifts over and settles on her fingers. Wreath turns from the start without a break. Button reads "Come celebrate
+            with us". Wedding card grander (Invite-Art/wedding_card.py) on soft blush. Next function has a gold frame and an "Up next" line.
+            New link preview pictures and text for the home page and all seven invites. Files before: Invite-Series/work/v14_before_hands.
+2026-12-16  Computer view: the wreath's edges no longer flicker while it turns (its own softened picture, front/ringpc.webp) and the gold frame on the next card is
+            still, without the moving light. Music: plays by itself wherever the browser allows; otherwise the very first click or touch anywhere starts it, on the
+            home page and in every invite. The home page opens by itself only if the song is already playing, else it waits for a touch. Pausing lasts until the
+            page is opened again. Files before: Invite-Series/work/v15_before_pc_edges.
+2026-12-16  Opening on a computer: the hard strip at the end of her sleeve is gone. The soft fade is now drawn with the hands (src/meet.js) instead of a browser mask
+            that could slip off the moving picture. Files before: Invite-Series/work/v16_before_sleeve_fade.
+
+2026-12-16  Invites on a computer: the tall card now stands inside a flat drawn floral border, in each function's own flowers and colours (tools/border.mjs makes
+            site/<invite>/a/border.svg). Wide screens only; phones unchanged. On short laptop screens Home shows just the house, so it clears long place names.
+            Files before: Invite-Series/work/v17_before_pc_border.
+
+2026-12-16  Invite buttons no longer pop: Next glides to its new width while its words fade through each other, the music button fades in, its two icons fade, "Swipe up"
+            clears softly before Back arrives, presses spring back gently. New check: tools/buttons.mjs. Files before: Invite-Series/work/v18_before_smooth_buttons.
+
+2026-12-17  Site made private at the user's request: every address on ishaan-sanya-wedding.in now shows only "This page is private" (deployed from
+            03 Projects/Invite-Site/private). Nothing deleted: the full site is still in Invite-Site/deploy and as Vercel deployment ishaan-sanya-wedding-88p9n3rog.
+            To bring it back: in Invite-Site/deploy run  vercel promote https://ishaan-sanya-wedding-88p9n3rog-tsg06.vercel.app --yes  (or vercel deploy --prod --yes).
+
+2026-12-17  Site public again at the user's request: the full site (deployment ishaan-sanya-wedding-88p9n3rog) is back on ishaan-sanya-wedding.in, unchanged.
+
+2026-12-18  Uploaded to a public GitHub repo at the user's request: https://github.com/thesakshamgoel/ishaan-sanya-wedding (the "03 Projects" folder is now a git
+            folder; nothing moved or renamed). Included: code, built site, art and songs. Left out by .gitignore: Vercel token (.env.local, .vercel), work/
+            backups, node_modules, the private holding page. Added 03 Projects/README.md and a copy of CREDITS.md. Installed GitHub CLI (winget).
+
+2026-12-18  GitHub repo now holds only the website (contents of Invite-Site/deploy, 487 files: pages, art, songs, fonts, calendar, vercel.json), byte for byte the
+            same as what is live. Invite-Site/deploy is now its own git folder linked to the repo; 03 Projects keeps its local git but is no longer linked.
+            The first upload (code) stays in the repo's history. Token and .vercel are ignored.
