@@ -3,6 +3,8 @@
 Everything behind **https://ishaan-sanya-wedding.in**: a home page and seven animated invitations, one per function, February 2027.
 Start with this page. It says what is where, how to see it running, how to change something, how to check it and how to publish it.
 
+**Large extras** (original songs, hands frames, storyboards, backups) are in Google Drive: https://drive.google.com/drive/folders/1qwgGNdo2pgWZ59frNpLCXpoSmCSap9Gq
+
 ## The functions (all 2027)
 
 | Page | Function | When | Where |
