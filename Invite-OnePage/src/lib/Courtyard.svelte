@@ -3,7 +3,7 @@
   import Petals from './Petals.svelte';
   import { waterCanvas, reflect } from './water.js';
 
-  let { lettering, children } = $props();
+  let { monogram, children } = $props();
   let pavilion = $state();
 
   function mirror(canvas) {
@@ -33,7 +33,7 @@
     <div class="pavilion" aria-hidden="true">
       <img bind:this={pavilion} src="art/pavilion.webp" alt="" width="1254" height="1254" decoding="async">
       <canvas {@attach mirror}></canvas>
-      <div class="inscription">{@render lettering()}</div>
+      <div class="inscription">{@render monogram('#pavilion')}</div>
     </div>
     {@render children()}
   </div>
@@ -52,7 +52,7 @@
   }
   .pavilion img {
     position: relative; width: 100%; z-index: 1;
-    filter: drop-shadow(1px 3px 2px rgb(49 32 20 / 0.55));
+    filter: url(#peacock) drop-shadow(1px 3px 2px rgb(49 32 20 / 0.55));
   }
   /* The broad cast shadow falls away from the sun. The narrow one seals the step to the water. */
   .pavilion::before {
@@ -62,11 +62,10 @@
   .pavilion canvas {
     position: absolute; top: 98%; width: 100%; left: 0; height: 68%;
     mask-image: linear-gradient(black, rgb(0 0 0 / 0.68) 32%, transparent);
-    filter: blur(0.6px);
+    filter: url(#reflection) blur(0.6px);
   }
   .inscription {
-    position: absolute; z-index: 1; inset: 22% 0 0; font-size: calc(var(--stage-size) * 0.13);
-    color: var(--ivory); text-shadow: 0 2px 4px var(--wine-deep);
+    position: absolute; z-index: 1; top: 61%; height: 36%; left: 50%; translate: -50% -50%;
   }
   .jet {
     position: absolute; width: min(29vw, 39svh); aspect-ratio: 1 / 1.3;

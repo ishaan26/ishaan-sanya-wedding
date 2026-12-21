@@ -9,17 +9,15 @@
   const flip = (edge, x, w) => `${((2 * edge - 2 * x - w) / w * 100).toFixed(3)}%`;
 </script>
 
-<section class={['scene', scene.dir]} {id} aria-label={label} {@attach arrive}>
+<section class={['scene', id]} {id} aria-label={label} {@attach arrive}>
   <div class="stage">
-    {#each scene.layers as { r: [x, y, w, h], ...l } (l.n)}
+    {#each scene?.layers ?? [] as { r: [x, y, w, h], ...l } (l.n)}
       <div
-        class={['layer', l.n, 'twinkle' in l && 'twinkle']}
+        class={['layer', l.n]}
         style:--x={x - 540} style:--y={y} style:--w={w} style:--h={h}
         style:--ox={EYE[0] - x} style:--oy={EYE[1] - y}
         style:--s0={near(l.d, scene.from)} style:--s1={near(l.d, scene.to)}
-        style:clip-path={l.top ? `inset(${l.top}% -200% 0)` : null}
         style:--before={flip(-180, x, w)} style:--after={flip(1260, x, w)}
-        style:--late={l.twinkle != null ? `${l.twinkle}s` : null}
       >
         {#each l.row ? ['', 'before', 'after'] : [''] as side (side)}
           <picture class={side}>
@@ -42,7 +40,7 @@
     position: relative; height: 100svh; overflow: hidden; overflow: clip; isolation: isolate;
   }
   @media (min-aspect-ratio: 1/1) { .stage { --cy: 1000; } }
-  .cocktail .stage { background: linear-gradient(#e8bdac 55%, #f7dac9 60%); }
+  .cocktail .stage { background: var(--midnight); }
   .wedding .stage { background: linear-gradient(#e2cfb6, #eee1cf 58%, #ead2b2 62%); }
 
   .layer {
@@ -57,8 +55,6 @@
   .before { translate: calc(var(--before) + 1px) 0; scale: -1 1; }
   .after { translate: calc(var(--after) - 1px) 0; scale: -1 1; }
   @media (max-aspect-ratio: 1/1) { .before, .after { display: none; } } /* off screen on phones */
-  .twinkle img { animation: twinkle 4.2s var(--late) ease-in-out infinite both; }
-  @keyframes twinkle { 0%, 60%, 100% { opacity: 0; transform: scale(0.4) rotate(-20deg); } 75% { opacity: 1; transform: none; } }
 
   @media (prefers-reduced-motion: no-preference) {
     .layer { animation: walk 4s var(--ease) both paused; }
@@ -73,5 +69,4 @@
       .layer { animation: walk linear both; animation-timeline: --scene; animation-range: contain 0% contain 100%; }
     }
   }
-  @media (prefers-reduced-motion: reduce) { .twinkle img { animation: none; } }
 </style>

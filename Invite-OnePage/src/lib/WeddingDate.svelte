@@ -5,7 +5,7 @@
   const malas = [['red', 'mala0'], ['white', 'mala1'], ['red over', 'mala0']];
 </script>
 
-<section class="day" aria-label="The wedding, when and where">
+<section class="day" aria-label="Wedding date and venue">
   <div class="wrap">
     <div class="malas">
       {#each malas as [c, n] (c)}

@@ -9,12 +9,8 @@
   </svg>
 {/snippet}
 
-{#snippet lettering()}
-  <span class="lettering" aria-hidden="true">
-    <span>Ishaan</span>
-    <span class="amp">{@render sprig()}&amp;{@render sprig()}</span>
-    <span>Sanya</span>
-  </span>
+{#snippet monogram(variant = '')}
+  <img class="monogram" src="art/IS_logo.svg{variant}" alt="" width="1969" height="2965" fetchpriority="high">
 {/snippet}
 
 {#snippet arrow()}
@@ -24,12 +20,11 @@
   </svg>
 {/snippet}
 
-{#snippet eventLink(ev, shortName)}
-  <a class={ev.id} href="#{ev.id}">
-    <span class="full">{ev.name}</span>
-    <span class="short">{shortName}</span>
+{#snippet eventLink(ev)}
+  <a class={ev.id} href="#{ev.id}" aria-label="{ev.name}, {ev.day} at {ev.time}">
+    <span class="event-name">{ev.name}</span>
     <time datetime={ev.start}>
-      <span class="full">{ev.weekday},&nbsp;</span>{ev.num} {ev.month.slice(0, 3)} · {ev.time.replace(' onwards', '')}
+      <span class="full">{ev.day}</span><span class="short">{ev.num} {ev.month.slice(0, 3)}</span> · {ev.time}
     </time>
     <span class="ornament" aria-hidden="true">{@render sprig()}{@render arrow()}{@render sprig()}</span>
   </a>
@@ -48,26 +43,25 @@
       <div class="pass">
         <img class="ring" src="art/necklace.webp" alt="" width="1254" height="1254" fetchpriority="high" decoding="async">
       </div>
-      <h1 class="names" aria-label="Ishaan and Sanya">
-        {@render lettering()}
-      </h1>
+      <div class="emblem">{@render monogram()}</div>
     </div>
 
     <div class="under">
-      <p class="lead">You are invited</p>
+      <h1>Ishaan <span>&amp;</span> Sanya</h1>
+      <p class="invitation">invite you to celebrate their wedding</p>
       <p class="dates">
         <time datetime={cocktail.start}>{cocktail.num}</time> &amp; <time datetime={wedding.start}>{wedding.num} {wedding.month} {wedding.year}</time>
       </p>
     </div>
 
     <a class="cue" href="#celebrations">
-      Come celebrate with us
+      View celebrations
       {@render arrow()}
     </a>
-    <Courtyard {lettering}>
+    <Courtyard {monogram}>
       <nav aria-label="Wedding celebrations">
-        {@render eventLink(cocktail, 'Cocktail')}
-        {@render eventLink(wedding, 'Wedding')}
+        {@render eventLink(cocktail)}
+        {@render eventLink(wedding)}
       </nav>
     </Courtyard>
   </div>
@@ -91,8 +85,8 @@
       linear-gradient(125deg, #976018, #ffdc87 22%, #fff2c1 33%, #b5741b 55%, #ffe898 78%, #a86719) border-box;
   }
   .cocktail {
-    color: #fff8e9; --trim: #ffd987;
-    --enamel: linear-gradient(#ad2048, #880e34 58%, #620923);
+    color: #fff8e9; --trim: #ffda8c;
+    --enamel: linear-gradient(#29589a, #14346f 58%, #081d47);
   }
   .wedding {
     color: #781330; --trim: #b77a20;
@@ -116,15 +110,19 @@
   @media (max-aspect-ratio: 9/10) { nav { padding-top: 54svh; } }
   @media (max-width: 760px) {
     .full { display: none; }
-    .short { display: inline; font-size: clamp(1.4rem, 6.8vw, 1.9rem); }
+    .short { display: inline; }
+    .event-name { max-width: 7em; text-wrap: balance; font-size: clamp(1rem, 5vw, 1.625rem); }
     .ornament svg { width: 1.5rem; }
   }
   @media (max-height: 560px) {
     nav { padding-top: 66svh; }
-    nav a { width: min(38vw, 23rem); padding-block: 0.75rem; gap: 0.15rem; font-size: 1.3rem; }
-    .short { font-size: 1.4rem; }
+    nav a { width: min(43vw, 23rem); padding-block: 0.75rem; gap: 0.15rem; font-size: 1.3rem; }
+    .event-name { font-size: clamp(1rem, 5vw, 1.25rem); }
     nav a::before, nav a::after { width: 3.5rem; }
     .ornament { display: none; }
+  }
+  @media (max-height: 560px) and (min-width: 540px) {
+    nav a { width: min(36vw, 23rem); }
   }
   @media (hover: hover) { nav a:hover { filter: brightness(1.08) saturate(1.15); } }
   nav a:active { filter: brightness(0.92); }
@@ -146,7 +144,7 @@
   @media (min-aspect-ratio: 21/10) {
     .bg img { height: 48vw; }
   }
-  .wreath { position: relative; width: var(--size); aspect-ratio: 1; container-type: inline-size; pointer-events: none; }
+  .wreath { position: relative; width: var(--size); aspect-ratio: 1; pointer-events: none; }
   .pass { position: absolute; inset: 0; }
   /* Keep the zooming image unfiltered so WebKit retains the full resolution. */
   .ring { width: 100%; height: 100%; }
@@ -154,23 +152,17 @@
     content: ''; position: absolute; inset: 12%; border-radius: 50%;
     background: radial-gradient(closest-side, var(--ivory) 60%, transparent);
   }
-  .names { position: absolute; inset: 0; font-size: 15.6cqw; }
-  .lettering {
-    position: absolute; inset: 0; display: grid; align-content: center; justify-items: center;
-    font-weight: 600; line-height: 0.93;
-  }
-  .amp {
-    display: flex; align-items: center; gap: 0.19em; font-size: 0.667em; line-height: 1;
-    color: color-mix(in srgb, var(--gold) 68%, currentColor);
-  }
-  .amp svg { width: 1.25em; }
-  .amp svg:last-child { transform: scaleX(-1); }
-  .under { position: relative; display: grid; gap: 1.6svh; line-height: 1; }
+  .emblem { position: absolute; inset: 0; display: grid; place-items: center; }
+  .monogram { height: 100%; width: auto; }
+  .emblem .monogram { height: calc(var(--size) * 0.46); }
+  .under { position: relative; display: grid; gap: 0.9svh; line-height: 1; }
   .under::before {
     content: ''; position: absolute; z-index: -1; inset: -70% -50%; pointer-events: none;
     background: radial-gradient(closest-side, var(--ivory) 18%, rgb(251 244 233 / 0.8) 48%, transparent);
   }
-  .lead { font-size: min(10vw, 6.4svh, 4.4rem); }
+  h1 { font-size: min(12vw, 7.5svh, 5.4rem); font-weight: 600; }
+  h1 span { color: #90652f; font-size: 0.84em; }
+  .invitation { font-size: min(5.4vw, 3.1svh, 2rem); line-height: 1.1; }
   .dates { font-size: min(6.6vw, 3.8svh, 2.4rem); font-variant-numeric: lining-nums; color: var(--wine); }
   .cue {
     display: grid; place-items: center; align-content: center; gap: 1svh; min-height: 46px;
@@ -187,12 +179,13 @@
   }
   @media (max-aspect-ratio: 2/3) {
     .view { --eye: 32svh; --size: min(76vw, 43svh); grid-template-rows: 64svh 20svh 16svh 100svh; }
-    .under { align-self: end; padding-bottom: 2svh; }
+    .under { align-self: end; padding-bottom: 2svh; gap: 1.3svh; }
     .cue { font-size: clamp(0.625rem, 3vw, 0.9rem); }
   }
   @media (max-height: 520px) {
     .view { --eye: 30.5svh; --size: 51svh; grid-template-rows: 61svh 21svh 18svh 100svh; }
-    .lead { font-size: 7.6svh; }
+    h1 { font-size: 8svh; }
+    .invitation { font-size: max(0.95rem, 4svh); }
     .dates { font-size: max(1rem, 4.8svh); }
     .cue { gap: 0; padding-bottom: 0.3rem; }
     .cue svg { width: 26px; }
@@ -209,12 +202,12 @@
       .hero { height: 200svh; view-timeline: --hero block; }
       .view { position: sticky; top: 0; height: 100svh; }
       /* Written out in full: the build tool turns a nameless `animation:` line into `animation: none`. */
-      .wreath, .pass, .bg, .names, .under, .cue, .wreath::before { animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --hero; animation-range: contain 0% contain 100%; }
+      .wreath, .pass, .bg, .emblem .monogram, .under, .cue, .wreath::before { animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --hero; animation-range: contain 0% contain 100%; }
       .wreath { animation-name: align; animation-timing-function: ease-in-out; }
       .pass { animation-name: through; animation-timing-function: var(--approach); }
       .bg { animation-name: closer; }
-      /* Match the projected lettering as the curtain comes into view. */
-      .names { animation-name: names, ink; animation-timing-function: ease-in-out, step-end; }
+      /* Align the two marks as the garden gives way to the pavilion. */
+      .emblem .monogram { animation-name: settle; animation-timing-function: ease-in-out; }
       .under, .cue, .wreath::before { animation-name: leave; }
       @keyframes align {
         0% { transform: translateY(0); }
@@ -222,16 +215,11 @@
       }
       @keyframes through { from { transform: none; } 70% { opacity: 1; } 80%, to { transform: scale(7); opacity: 0; } }
       @keyframes closer { from { transform: none; } to { transform: scale(1.27); } }
-      @keyframes names {
-        0%, 4% { font-size: 15.6cqw; }
-        24%, 100% { font-size: calc(var(--stage-size) * 0.13 / (1 + var(--travel))); }
-        0%, 29% { opacity: 1; }
+      @keyframes settle {
+        0%, 4% { height: calc(var(--size) * 0.46); }
+        24%, 100% { height: calc(var(--stage-size) * 0.36 / (1 + var(--travel))); }
+        0%, 25% { opacity: 1; }
         32%, 100% { opacity: 0; }
-      }
-      /* Keep the title legible while the sky darkens to velvet behind it. */
-      @keyframes ink {
-        0% { color: var(--wine-deep); text-shadow: none; }
-        28%, 100% { color: var(--ivory); text-shadow: 0 2px 4px var(--wine-deep); }
       }
       @keyframes leave { 0% { opacity: 1; } 17%, 100% { opacity: 0; visibility: hidden; } }
     }

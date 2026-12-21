@@ -7,12 +7,12 @@
 </script>
 
 <div class="venue">
-  <p class="time">{ev.time}</p>
+  <time class="time" datetime={ev.start}>From {ev.time}</time>
   <p class="place">{ev.place}</p>
-  <p class="addr">{ev.at}</p>
+  <p class="addr">{ev.landmark}<br>{ev.road}</p>
   <div class="actions">
-    <a class="btn primary" href={ev.map} target="_blank" rel="noopener">Directions</a>
-    <a class="btn" href={calHref} target={android ? '_blank' : undefined} rel={android ? 'noopener' : undefined}>Add to calendar</a>
+    <a class="btn primary" href={ev.map} target="_blank" rel="noopener" aria-label="Get directions to {ev.place}">Get directions</a>
+    <a class="btn" href={calHref} target={android ? '_blank' : undefined} rel={android ? 'noopener' : undefined} aria-label="Add to calendar, {ev.name}">Add to calendar</a>
   </div>
 </div>
 
@@ -27,6 +27,11 @@
     display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 1.5rem;
     border-radius: 999px; border: 1.5px solid currentColor; color: var(--on); text-decoration: none; font-size: 1.02rem;
     transition: transform 0.35s var(--ease), background-color 0.35s var(--ease), color 0.35s var(--ease);
+  }
+  @media (max-width: 420px) { .btn { padding: 0 1rem; font-size: 0.95rem; } }
+  @media (max-width: 350px) {
+    .actions { flex-direction: column; }
+    .addr { font-size: 1rem; }
   }
   .btn.primary { background: var(--fill); border-color: var(--fill); color: var(--on-fill); }
   @media (hover: hover) {

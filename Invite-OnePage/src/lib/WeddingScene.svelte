@@ -34,12 +34,23 @@
   .doors { position: absolute; inset: 0; z-index: 4; perspective: 1400px; pointer-events: none; visibility: hidden; }
   .leaf {
     --dw: max(100vw, 100svh * 0.4586); --dh: calc(var(--dw) / 0.4586);
-    position: absolute; top: 0; bottom: 0; width: 50.05%; backface-visibility: hidden;
+    position: absolute; top: 0; bottom: 0; width: 50.05%; backface-visibility: hidden; overflow: hidden;
     background: url('/art/wedding/a/door.webp') no-repeat 0 50% / var(--dw) var(--dh);
   }
   .left { left: 0; transform-origin: 0 50%; transform: rotateY(-94deg); background-position: calc((100vw - var(--dw)) / 2) 47%; }
   .right { right: 0; transform-origin: 100% 50%; transform: rotateY(94deg); background-position: calc(-50vw + (100vw - var(--dw)) / 2) 47%; }
   @media (max-width: 760px) { .leaf { background-image: url('/art/wedding/m/door.webp'); } }
+  /* Centre the new enamel seal on the wreath painted halfway down the door.
+     Each leaf carries its own half as it opens. */
+  .leaf::after {
+    content: ''; position: absolute; width: calc(var(--dw) * 0.197); aspect-ratio: 1;
+    top: calc(47% + var(--dh) * 0.03); left: 50vw; translate: -50% -50%;
+    border-radius: 50%;
+    background: url('/art/IS_logo.svg#doors') center / auto 83% no-repeat,
+      radial-gradient(circle, #fff6e1 34%, #f6e6c8 62%, #d8b77c 65%, #88581e 66%, #ffe6a3 68%, #a26c2d 70%);
+    box-shadow: 0 0.25vw 0.55vw #40200466;
+  }
+  .right::after { left: calc(100% - 50vw); }
 
   @media (prefers-reduced-motion: no-preference) {
     .doors { visibility: visible; }

@@ -1,4 +1,5 @@
 <script>
+  import VelvetFilters from './lib/VelvetFilters.svelte';
   import Hero from './lib/Hero.svelte';
   import CocktailScene from './lib/CocktailScene.svelte';
   import CocktailDate from './lib/CocktailDate.svelte';
@@ -9,6 +10,7 @@
   import { cocktail, wedding } from './lib/events.js';
 </script>
 
+<VelvetFilters />
 <main>
   <Hero />
   <CocktailScene ev={cocktail} />

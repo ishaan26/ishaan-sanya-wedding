@@ -3,7 +3,6 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import events from '../src/lib/event-data.js';
 
-const NAMES = { cocktail: 'Cocktail & Ring Ceremony', wedding: 'Wedding of Ishaan & Sanya' };
 const esc = s => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
 const utc = t => new Date(t).toISOString().replace(/[-:]|\.\d+/g, '');
 
@@ -20,10 +19,8 @@ function fold(line) {
 }
 
 mkdirSync(new URL('../public/', import.meta.url), { recursive: true });
-for (const id of Object.keys(NAMES)) {
-  const e = events.find(x => x.id === id);
-  if (!e) throw new Error('missing event ' + id);
-  const where = `${e.place}, ${e.at}`;
+for (const e of events) {
+  const { id } = e;
   // A whole-day entry uses the calendar date written in event-data.js (Indian date), and ends on the next day.
   const day = e.start.slice(0, 10), next = new Date(Date.parse(day + 'T00:00:00Z') + 864e5).toISOString().slice(0, 10);
   const compact = d => d.replaceAll('-', '');
@@ -33,7 +30,7 @@ for (const id of Object.keys(NAMES)) {
   const lines = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Ishaan and Sanya//One page invite//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     'BEGIN:VEVENT', `UID:${id}-onepage@ishaan-sanya-wedding.in`, 'DTSTAMP:20261221T000000Z', ...when,
-    `SUMMARY:${esc(NAMES[id])}`, `LOCATION:${esc(where)}`, `DESCRIPTION:${esc(e.time + '.')}`,
+    `SUMMARY:${esc(e.summary)}`, `LOCATION:${esc(e.location)}`, `DESCRIPTION:${esc('Celebrations begin at ' + e.time + ' IST.')}`,
     'END:VEVENT', 'END:VCALENDAR',
   ];
   writeFileSync(new URL(`../public/${id}.ics`, import.meta.url), lines.map(fold).join('\r\n') + '\r\n');
