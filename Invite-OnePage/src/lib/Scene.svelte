@@ -67,7 +67,8 @@
 
     /* Where the browser can tie motion to the scroll itself, the scene is held on screen and the guest walks it. */
     @supports (animation-timeline: view()) {
-      .scene { height: 300svh; view-timeline: --scene block; }
+      /* Anchor links land with the curtains and doors already open. */
+      .scene { height: 300svh; scroll-margin-top: -150svh; view-timeline: --scene block; }
       .stage { position: sticky; top: 0; }
       .layer { animation: walk linear both; animation-timeline: --scene; animation-range: contain 0% contain 100%; }
     }

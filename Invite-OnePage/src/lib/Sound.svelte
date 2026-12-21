@@ -16,7 +16,7 @@
     cancelAnimationFrame(fading);
     const from = audio.volume, t0 = performance.now();
     const step = now => {
-      const k = Math.min(1, (now - t0) / FADE);
+      const k = Math.max(0, Math.min(1, (now - t0) / FADE));
       audio.volume = from + (to - from) * k;
       if (k < 1) fading = requestAnimationFrame(step); else then?.();
     };
