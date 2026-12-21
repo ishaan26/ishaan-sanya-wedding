@@ -1,0 +1,58 @@
+@font-face {
+  font-family: 'Cormorant Upright';
+  src: url('/fonts/cormorant-upright-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Jost';
+  src: url('/fonts/jost-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ivory: #fbf4e9;
+  --cream: #f4e8d6;
+  --blush: #f2d8d1;
+  --wine: #7b1a33;
+  --wine-deep: #4a1020;
+  --ink: #45222b;
+  --muted: #6d4a52;
+  --gold: #a87c32;
+  --gold-text: #7a5622; /* gold dark enough for small words (4.8:1 or better on ivory, blush and beige) */
+  --serif: 'Cormorant Upright', 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: var(--ivory); }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--ivory);
+  font-family: var(--sans);
+  font-weight: 500;
+  font-synthesis: none;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, p { margin: 0; }
+a { color: inherit; }
+
+/* Things fade up once as they arrive. Without motion they are simply there. */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.9s var(--ease) var(--delay, 0ms), transform 0.9s var(--ease) var(--delay, 0ms); }
+.reveal.in { opacity: 1; transform: none; }
+
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}

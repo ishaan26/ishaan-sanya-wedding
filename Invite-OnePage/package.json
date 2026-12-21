@@ -1,0 +1,16 @@
+{
+  "name": "invite-onepage",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ics": "node tools/ics.mjs",
+    "dev": "npm run ics && vite",
+    "build": "npm run ics && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "svelte": "^5.63.0",
+    "vite": "^8.4.5"
+  }
+}

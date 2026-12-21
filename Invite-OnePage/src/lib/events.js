@@ -1,0 +1,27 @@
+// The two functions on this page. Dates, times, places and map links come from event-data.js (next to this file).
+import all from './event-data.js';
+
+// A Google Maps link for a place, once the family has one. It wins over the automatic map search.
+// Example: cocktail: 'https://maps.app.goo.gl/...'
+const MAP_LINKS = {
+  cocktail: 'https://maps.app.goo.gl/nCscLwtVFmG5qWop6',
+  wedding: 'https://maps.app.goo.gl/77gcocs6qWqNx5G66',
+};
+
+const pick = id => {
+  const e = all.find(x => x.id === id);
+  if (!e) throw new Error('event-data.js has no event called ' + id);
+  const [, weekday, num, month] = e.day.match(/^(\w+), (\d+) (\w+)$/);
+  return { ...e, weekday, num, month, year: 2027, ics: `${id}.ics`, map: MAP_LINKS[id] || e.map };
+};
+
+export const cocktail = {
+  ...pick('cocktail'),
+  title: 'Cocktail & Ring Ceremony',
+  lead: 'You are invited to the',
+};
+export const wedding = {
+  ...pick('wedding'),
+  title: 'Ishaan & Sanya',
+  lead: 'You are invited to the wedding of',
+};
