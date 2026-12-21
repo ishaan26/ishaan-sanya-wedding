@@ -35,11 +35,11 @@
 {/if}
 
 <style>
-  .count { display: grid; justify-items: center; gap: 0.5rem; }
-  .cap, .l { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
-  .row { display: flex; gap: clamp(0.9rem, 4vw, 1.6rem); }
-  .cell { display: grid; justify-items: center; min-width: 2.6rem; }
-  .n { font-family: var(--serif); font-size: clamp(1.9rem, 6vw, 2.5rem); line-height: 1; color: var(--wine); font-variant-numeric: lining-nums tabular-nums; }
-  .l { margin-top: 0.2rem; font-size: 0.6rem; }
-  .done { font-family: var(--serif); font-size: 1.4rem; color: var(--wine); }
+  .count { display: grid; justify-items: inherit; gap: 0.6rem; }
+  .cap { font-family: var(--serif); font-size: 1.5rem; line-height: 1.1; color: var(--wine-deep); }
+  .row { display: flex; gap: clamp(1.1rem, 5vw, 1.8rem); }
+  .cell { display: grid; justify-items: center; min-width: 3rem; }
+  .n { font-family: var(--serif); font-size: clamp(2.6rem, 10vw, 3.4rem); line-height: 1; color: var(--wine); font-variant-numeric: lining-nums tabular-nums; }
+  .l { margin-top: 0.15rem; font-size: 0.95rem; color: var(--on-soft, var(--wine-deep)); }
+  .done { font-family: var(--serif); font-size: 1.7rem; color: var(--wine); }
 </style>

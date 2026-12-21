@@ -23,7 +23,7 @@ mkdirSync(new URL('../public/', import.meta.url), { recursive: true });
 for (const id of Object.keys(NAMES)) {
   const e = events.find(x => x.id === id);
   if (!e) throw new Error('missing event ' + id);
-  const where = e.at === 'House no. 1155, Sector 7, Panchkula' ? e.at : `${e.place}, ${e.at}`;
+  const where = `${e.place}, ${e.at}`;
   // A whole-day entry uses the calendar date written in event-data.js (Indian date), and ends on the next day.
   const day = e.start.slice(0, 10), next = new Date(Date.parse(day + 'T00:00:00Z') + 864e5).toISOString().slice(0, 10);
   const compact = d => d.replaceAll('-', '');

@@ -1,7 +1,0 @@
-p='tools/loader.mjs'; t=open(p,encoding='utf8').read()
-t=t.replace("let n = 0; c.on('Page.screencastFrame', async f => {","let n = 0; const stamp = []; c.on('Page.screencastFrame', async f => { stamp.push(f.metadata.timestamp * 1000);")
-t=t.replace("await wait(3000);\nconst pos","await wait(5000);\nconst num = s => s.match(/-?[\\d.]+(?=px|\\))/g).map(Number); let far = 0;\nconst pos")
-t=t.replace("if (await pos() !== a) moved++;","const q = await pos(); if (q !== a) moved++; far = Math.max(far, ...num(q).map((v, j) => Math.abs(v - num(a)[j])));")
-t=t.replace("'of 39 checks |","'of 39 checks, at most', far.toFixed(4), 'px |")
-t=t.replace("console.log(await g.evaluate(() => performance.getEntries","{ const d = stamp.slice(1).map((x, i) => x - stamp[i]).sort((a, b) => b - a); console.log('longest gaps between painted frames, ms', d.slice(0, 8).map(x => x | 0).join(' ')); }\nconsole.log(await g.evaluate(() => performance.getEntries",1)
-open(p,'w',encoding='utf8').write(t)

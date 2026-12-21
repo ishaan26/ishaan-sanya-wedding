@@ -1,0 +1,42 @@
+<script>
+  let { ev } = $props();
+  // Android (and the chat apps' own browsers on it) save a .ics file without offering to add it, so they get the
+  // Google Calendar link. iPhones, iPads and computers open the .ics in their own calendar.
+  const android = /Android/i.test(navigator.userAgent);
+  const calHref = $derived(android ? ev.calendar : ev.ics);
+</script>
+
+<div class="venue">
+  <p class="time">{ev.time}</p>
+  <p class="place">{ev.place}</p>
+  <p class="addr">{ev.at}</p>
+  <div class="actions">
+    <a class="btn primary" href={ev.map} target="_blank" rel="noopener">Directions</a>
+    <a class="btn" href={calHref} target={android ? '_blank' : undefined} rel={android ? 'noopener' : undefined}>Add to calendar</a>
+  </div>
+</div>
+
+<style>
+  /* Colours come from the section: --on is the writing, --fill and --on-fill the main button. */
+  .venue { display: grid; justify-items: center; text-align: center; color: var(--on); }
+  .time { font-family: var(--serif); font-size: clamp(1.7rem, 6.4vw, 2.3rem); line-height: 1.1; }
+  .place { font-family: var(--serif); font-size: clamp(2.4rem, min(10vw, 12svh), 4rem); line-height: 1; margin-top: 0.5rem; text-wrap: balance; }
+  .addr { font-size: 1.06rem; margin-top: 0.9rem; max-width: 24rem; text-wrap: balance; color: var(--on-soft); }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 2rem; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 1.5rem;
+    border-radius: 999px; border: 1.5px solid currentColor; color: var(--on); text-decoration: none; font-size: 1.02rem;
+    transition: transform 0.35s var(--ease), background-color 0.35s var(--ease), color 0.35s var(--ease);
+  }
+  .btn.primary { background: var(--fill); border-color: var(--fill); color: var(--on-fill); }
+  @media (hover: hover) {
+    .btn:hover { background: var(--on); color: var(--on-fill); transform: translateY(-2px); }
+    .btn.primary:hover { background: var(--fill-hover); }
+  }
+  .btn:active { transform: scale(0.97); }
+  @media (min-width: 900px), (min-width: 560px) and (max-height: 480px) {
+    .venue { justify-items: start; text-align: left; }
+    .actions { justify-content: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover, .btn:active { transform: none; } }
+</style>

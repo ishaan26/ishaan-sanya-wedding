@@ -1,5 +1,0 @@
-exec(open('work/edit1.py',encoding='utf8').read().split("ed('tools/relief.py'")[0])
-s=open('tools/relief.py',encoding='utf8').read();i=s.index('# ---- haldi paste patch');open('tools/relief.py','w',encoding='utf8',newline='\n').write(s[:i]+'# the haldi paste is made by tools/paste.py\n')
-ed('src/world.js',[("r=a.x*mix(.35,1.,k)","r=mix(4.5,a.x,k)")])
-ed('src/patch.js',[("/ 14) || 1","/ 20) || 1"),("d = Math.random() * 46","d = Math.random() * 64"),("20 + Math.random() * 22","28 + Math.random() * 30"),("(X / 80 | 0) + '_' + (Y / 80 | 0)","(X / 112 | 0) + '_' + (Y / 112 | 0)")])
-ed('site/index.html',[('width="1000" height="650"','width="1400" height="910"')])

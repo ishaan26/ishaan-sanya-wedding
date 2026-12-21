@@ -1,4 +1,0 @@
-exec(open('work/edit1.py',encoding='utf8').read().split("ed('tools/relief.py'")[0])
-ed('src/main.js',[("'seal_r', 'cover'],","'seal_r', 'cover', 'corner_l'],"),("const res = await fetch(`a/${k}.webp`); if (!res.ok) throw Error('ERR-ASSET-' + k);","const res = await get(`a/${k === 'corner_l' ? 'corner' : k}.webp`);"),("const LIT =","// weak connections: try each file three times\nconst get = async (u, n = 3) => { try { const r = await fetch(u); if (!r.ok) throw Error('ERR-ASSET-' + u); return r; } catch (e) { if (n < 2) throw e; await new Promise(r => setTimeout(r, 700)); return get(u, n - 1); } };\nconst LIT =")])
-ed('site/index.html',[("--y:590;--s:318","--y:596;--s:292"),("font-size:calc(var(--u)*146)","font-size:calc(var(--u)*140)")])
-ed('tools/relief.py',[("**.2)*250-26+13*n+2.2*st","**.2)*250-44+12*n+1.2*st"),("+st*2.1+n*5","+st*1.5+n*4"),("L_=np.clip(.80+sh*.32,.45,1.35)","L_=np.clip(.88+sh*.26,.6,1.2)")])
