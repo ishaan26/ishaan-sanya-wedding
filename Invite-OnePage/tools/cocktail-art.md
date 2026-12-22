@@ -12,25 +12,31 @@ With the wide scene as the reference image, I used this prompt.
 
 Recompose this background as a tall 9:19 portrait phone wallpaper. Keep the same gorgeous photorealistic details, rich deep midnight navy palette and sparkling warm lights, but give even MORE width to the dark empty center. Move the chandeliers up to high in the two topmost corners. Let the swags of pinlights hang gracefully down from above at the top 12%. Keep flowers and champagne coupe towers at the extreme side edges below 60%, framing a wide empty space. The empty reflective tabletop begins 76 percent down the image. Center 75% width from 22% down to the very bottom of the image is unobstructed, dark rich inky blue negative space with an atmospheric glimmer of stars and subtle indigo stage beams along the edges. No words, no jewelry, no people.
 
-## Date and venue · public/art/cocktail/bar.webp
+## Out of focus · public/art/cocktail/a/bokeh.webp and m/bokeh.webp
 
-With the wide scene as the reference image, I used this prompt and encoded the result at quality 87.
+`bokeh.py` makes these two from the scenes above, the way a lens would: the lamps open into discs of light. The page fades to them as the camera draws in on the rings. If a palace picture changes, run it again (two seconds):
 
-Create a companion background plate to this outdoor wedding cocktail party image. Now change the composition entirely to a CLOSE-UP, looking across a cocktail bar at night. Wide 16:9, cinematic luxe photorealistic 3D. Focus at the very edges: exquisite vintage etched crystal coupe glasses of pale gold champagne on the extreme LEFT bottom corner catching the light with delicate bubbles, a lush arrangement of deep burgundy red roses spilling over the extreme RIGHT bottom corner with fluted gold candle holders, tiny warm glowing tealights. Cropped close in the foreground. Everything hugs the very EDGES. A few suspended strands of shimmering out of focus amber and golden fairy light bokeh at the top right edge and top left edge like a curtain of lights. Background is a very dark, midnight blue, nearly black softly lit rich velvet curtain in the distance with subtle draped folds and deep shadows. Central 75% of frame must be wide open uninterrupted inky dark velvet negative space for compositing typography later. Very low key lighting. There are NO props at all in that center 75%. Full bleed. No letters, no symbols, no jewelry, no people, no buildings, no bright center light.
-
-## Stacked date and venue · public/art/cocktail/m/bar.webp
-
-With the landscape bar scene as the reference image, I used this prompt and encoded the result at quality 87.
-
-Recompose this image as a very tall vertical 9:20 portrait phone wallpaper. Deeply dark navy-black velvet with subtle natural folds. In the uppermost corners: beautiful dangling golden bokeh lights on threads at slightly different lengths, hugging the left and right edges. At the very base, in the bottom 14% of the frame ONLY, two small foreground cropped vintage crystal champagne coupes on the left with pale golden bubbles and a sumptuous arrangement of dark red roses and votives on the bottom right. Large open nearly black navy velvet negative space in the entire middle from 15% down to 85% down the frame. No words or lettering, no sparkles in center, no people.
+```sh
+blender -b -P tools/bokeh.py
+```
 
 ## Jewelry
 
-The two views share one Blender model. The pair command also saves the editable rings.blend scene in the output folder. To rebuild the transparent renders from Invite-OnePage, run
+`rings.py` models two solitaires in real sizes (one Blender unit is 10 mm). Each holds one 2 carat round brilliant, 8.1 mm across, cut facet by facet to ideal proportions and rendered with diamond's own refraction and dispersion. Hers is a slim polished 18k gold band with six platinum claws. His is a 5 mm brushed band with polished edges and four broad claws. The rings pass through each other without touching; the script prints `RINGS CUT INTO EACH OTHER: 0` when that holds. The gold reflects `a/palace.webp`, so it belongs in the scene.
+
+To rebuild from Invite-OnePage (Blender 5.3, about six minutes on an M5; run them one after the other, two at once can run out of graphics memory):
 
 ```sh
-blender -b -P tools/rings.py -- /tmp pair 1400 84
-blender -b -P tools/rings.py -- /tmp date 1080 48
+blender -b -P tools/rings.py -- /tmp pair 1120 128 "$PWD/tools/rings.blend"
+blender -b -P tools/rings.py -- /tmp date 1120 96
+blender -b -P tools/rings.py -- /tmp turn 560 24
+cp /tmp/pair.webp /tmp/date.webp /tmp/turn.webp public/art/cocktail/
 ```
 
-Resize /tmp/pair.png and /tmp/date.png to 1120 and 936 pixels wide respectively, then encode them as WebP at quality 91 in public/art/cocktail, named pair.webp and solitaire.webp respectively. Keep the original transparent margins for positioning the highlights, date and reflection.
+The WebP files come out at their final size and quality. The last argument of the first command saves the editable scene. To look at a few views only, name them: `turn 320 12 0,11,23,35`. With 0 samples it renders nothing and just checks that the rings do not touch.
+
+- `pair.webp` is the first view, as the curtains part. The feet stand three quarters down the frame, with the reflection in the table below.
+- `turn.webp` is the turn: 36 views, six across and six down, from `pair.webp` to `date.webp`. The page steps through it as the guest scrolls.
+- `date.webp` is the last view, with his ring facing the guest. The script prints where its opening is; `.date` in `CocktailScene.svelte` uses those numbers.
+
+If the angles or the frame change, render all three again.

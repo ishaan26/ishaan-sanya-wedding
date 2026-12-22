@@ -35,11 +35,12 @@
 {/if}
 
 <style>
+  /* The --count- values are for a section that needs other sizes. */
   .count { display: grid; justify-items: inherit; gap: 0.6rem; }
-  .cap { font-family: var(--serif); font-size: 1.5rem; line-height: 1.1; color: var(--wine-deep); }
-  .row { display: flex; gap: clamp(0.6rem, 3.5vw, 1.8rem); }
+  .cap { display: var(--count-cap, block); font-family: var(--serif); font-size: var(--count-words, 1.5rem); line-height: 1.1; color: var(--wine-deep); }
+  .row { display: flex; gap: var(--count-gap, clamp(0.6rem, 3.5vw, 1.8rem)); }
   .cell { display: grid; justify-items: center; min-width: 3rem; }
-  .n { font-family: var(--serif); font-size: clamp(2.6rem, 10vw, 3.4rem); line-height: 1; color: var(--wine); font-variant-numeric: lining-nums tabular-nums; }
+  .n { font-family: var(--serif); font-size: var(--count-size, clamp(2.6rem, 10vw, 3.4rem)); line-height: 1; color: var(--wine); font-variant-numeric: lining-nums tabular-nums; }
   .l { margin-top: 0.15rem; font-size: clamp(0.82rem, 4vw, 0.95rem); color: var(--on-soft, var(--wine-deep)); }
   .done { font-family: var(--serif); font-size: 1.7rem; color: var(--wine); }
 </style>

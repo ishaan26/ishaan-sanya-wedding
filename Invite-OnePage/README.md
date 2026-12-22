@@ -5,13 +5,13 @@ Svelte 5 + Vite. Not published: it is a preview until the family says it goes li
 
 ## What the guest sees
 1. The couple’s monogram inside a ring of roses, with their names and dates below. Scrolling through the ring reveals the courtyard and links to both celebrations.
-2. Velvet curtains part on the rings. Then the 6, inside a diamond ring, with time, place and buttons.
-3. Palace doors open on the mandap. Then the 9, where two varmalas meet, with time, place, buttons and the countdown.
+2. Velvet curtains part on two linked rings in a palace at night. The rings turn on the table, still linked, while the palace falls out of focus, and stop with the 6 inside his ring and the time, place and buttons beside it. It is one section and one take.
+3. Palace doors open on the mandap, with a varmala on each chair. They lift off the chairs, grow and link around the 9 while the courtyard falls out of focus, with the time, place, buttons and countdown beside them. This is one section and one take too.
 4. The monogram and a closing message from Anu & Rajesh Goel.
 
-The cocktail curtains reveal a nighttime palace with an interlocking pair of gold rings. The editable model is in `tools/rings.blend`. See [the art notes](tools/cocktail-art.md) for the Blender script, render settings and background prompts.
+The whole cocktail section is `src/lib/CocktailScene.svelte`. Its first styles are the last picture; `--from` and `--to` say when each thing moves, from 0 (curtains closed) to 100 (everything in place). The rings are both 2 carat solitaires, modelled in `tools/rings.blend`. See [the art notes](tools/cocktail-art.md) for the Blender scripts, render settings and background prompts.
 
-The wedding scene is cut into layers from the original 3D art. `src/lib/scenes.js` says where each layer sits and how far away it is; `Scene.svelte` walks the camera.
+The whole wedding section is `src/lib/WeddingScene.svelte`, built the same way: last picture first, then `--from` and `--to`. Its courtyard is cut into layers from the original 3D art. `src/lib/scenes.js` says where each layer sits, how far away it is and how far the camera walks. After changing that file, run `uv run --with pillow tools/haze.py` to remake the soft courtyard, `haze.webp`.
 Browsers that cannot tie motion to the scroll play each scene once instead. With reduced motion on, everything is simply there, still.
 
 ## Look at it
@@ -40,4 +40,4 @@ The build works from any folder because paths are relative. For the link preview
     SITE_URL=https://ishaan-sanya-wedding.in/invite/ npm run build
 
 then copy `dist/` to wherever it should live. Ask before publishing: a push to `main` goes live in under a minute.
-The ring of roses and song come from the old site's `front` folder. The curtains, glints and wedding scene layers come from its `cocktail` and `wedding` folders, `m` for phones and `a` for bigger screens. The two `floor.webp` pictures were retouched by `tools/floors.py` to fill holes other layers used to hide. `tools/art.py` cut the two cocktail garlands and made the wedding wall.
+The ring of roses and song come from the old site's `front` folder. The curtain cloth and wedding scene layers come from its `cocktail` and `wedding` folders, `m` for phones and `a` for bigger screens. The two `floor.webp` pictures were retouched by `tools/floors.py` to fill holes other layers used to hide. `tools/art.py` cut the two cocktail garlands and made the wedding wall.

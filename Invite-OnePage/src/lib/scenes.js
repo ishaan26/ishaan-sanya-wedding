@@ -2,10 +2,12 @@
 // from the viewer. Both come from the original 3D scenes, so the layers line up and near things pass faster than far ones.
 export const EYE = [540, 1010]; // the point the camera walks towards
 
+export const HAZE = [-2260, -340, 5600, 2700]; // where haze.webp lies on the drawing, once the walk is over
+
 const wide = [-180, -610, 1440, 2376];
 // row = carries on to both sides, mirrored, on wide screens.
 export const court = {
-  dir: 'wedding', from: -5, to: 4.4,
+  from: -5, to: 4.4, end: 10, // how far the camera has walked: doors closed, varmalas still on the chairs, last picture
   layers: [
     { n: 'floor', r: [-180, 1113, 1440, 1417], d: 35.4, row: true },
     { n: 't1', r: [-180, 589, 1440, 902], d: 35.4, row: true },

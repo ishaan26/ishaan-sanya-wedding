@@ -8,3 +8,6 @@ export const arrive = node => {
   io.observe(node);
   return () => io.disconnect();
 };
+
+// Someone moving through the page by keyboard can reach a scene's buttons before its last picture: go to the end of it.
+export const reveal = e => { if (e.target.matches(':focus-visible')) e.currentTarget.closest('section').scrollIntoView({ block: 'end' }); };
