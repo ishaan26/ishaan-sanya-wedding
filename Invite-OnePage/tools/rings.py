@@ -537,7 +537,84 @@ def photograph():
     return rings + mirror * (1 - rings[..., 3:])
 
 
-if view == 'turn':
+PAD = 1.25  # the dive is photographed this much wider, so that her ring stays in the picture as they go round
+
+
+def dive():
+    # From the last picture of the turn the linked pair goes round as one piece, edge-on and on until his ring faces
+    # the lens squarely, so that the page can go through it. The camera comes down level with the middle of his ring.
+    stand(FRAMES - 1)
+    start = {r: r.matrix_world.copy() for r in (her, his)}
+    centre = his.matrix_world.translation.copy()
+    head = next(c for c in his.children if c.name.startswith('Head'))
+
+    def set_up(t):
+        e = t * t * (3 - 2 * t)
+        turn = (Matrix.Translation(centre) @ Matrix.Rotation(radians(-192 * e), 4, 'Z')
+                @ Matrix.Rotation(radians(14 * e), 4, start[his].to_3x3() @ Vector((0, 1, 0))).inverted()
+                @ Matrix.Translation(-centre))
+        for ring in (her, his):
+            ring.matrix_world = turn @ start[ring]
+        bpy.context.view_layer.update()
+        aim = Vector((0, 0, .98)).lerp(centre, e)
+        camera.data.lens = 100 / PAD
+        shoot(aim, 10.7, 13 * (1 - e), 1, head.matrix_world.translation.lerp(centre, e), 1.6 + 2 * e, (0, .015 / PAD * (1 - e)))
+
+    def opening():
+        # What can be seen through his band: inside both of its rims. Centre and half sizes, % of the picture.
+        boxes = []
+        for side in (-.2, .2):
+            spots = [world_to_camera_view(scene, camera, his.matrix_world @ Vector((.985 * sin(k * tau / 90), side, .985 * cos(k * tau / 90))))
+                     for k in range(90)]
+            xs, ys = [p.x for p in spots], [1 - p.y for p in spots]
+            boxes.append((min(xs), max(xs), min(ys), max(ys)))
+        a, b = boxes
+        l, r, u, d = max(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), min(a[3], b[3])
+        return [round(100 * v, 2) for v in ((l + r) / 2, (u + d) / 2, max(r - l, 0) / 2, (d - u) / 2)]
+    return set_up, opening
+
+
+def reflected(t):
+    # Lifting off the table, the reflection goes.
+    fade = max(0, 1 - 3 * t)
+    mirrored(False)
+    rings = render()
+    if not fade:
+        return rings
+    mirrored(True)
+    mirror = render()
+    mirrored(False)
+    down = 1 - np.arange(len(mirror)) / len(mirror)
+    mirror *= np.clip((.92 - down) / .15, 0, 1)[:, None, None] * fade
+    mirror[..., 3] = mirror[..., :3].max(-1)
+    return rings + mirror * (1 - rings[..., 3:])
+
+
+def save_sheet(sheet, name):
+    rows = [np.concatenate(sheet[i:i + COLS], 1) for i in range(0, len(sheet), COLS)][::-1]
+    sheet = np.concatenate(rows, 0)
+    # Fewer steps of transparency make a much smaller file, and nobody sees them while the rings move.
+    steps = np.round(sheet[..., 3:] * 24) / 24
+    save(np.concatenate((sheet[..., :3] / np.maximum(sheet[..., 3:], 1e-5) * steps, steps), -1), name, 45)
+
+
+if view in ('dive', 'face'):
+    set_up, opening = dive()
+    if view == 'face':  # the last picture of the dive, large
+        set_up(1)
+        print('OPENING', opening())
+        save(reflected(1), 'face', 80)
+    else:
+        frames = [int(f) for f in rest[0].split(',')] if rest else range(FRAMES)
+        sheet = []
+        for frame in frames:
+            set_up(frame / (FRAMES - 1))
+            print('OPENING', frame, opening())
+            if samples:
+                sheet.append(reflected(frame / (FRAMES - 1)))
+        if sheet:
+            save_sheet(sheet, 'dive')
+elif view == 'turn':
     # Some of the pictures only, to try things out: 0,12,35
     frames = [int(f) for f in rest[0].split(',')] if rest else range(FRAMES)
     sheet = []
@@ -546,11 +623,7 @@ if view == 'turn':
         if samples:
             sheet.append(photograph())
     if sheet:
-        rows = [np.concatenate(sheet[i:i + COLS], 1) for i in range(0, len(sheet), COLS)][::-1]
-        sheet = np.concatenate(rows, 0)
-        # Fewer steps of transparency make a much smaller file, and nobody sees them while the rings move.
-        steps = np.round(sheet[..., 3:] * 24) / 24
-        save(np.concatenate((sheet[..., :3] / np.maximum(sheet[..., 3:], 1e-5) * steps, steps), -1), 'turn', 45)
+        save_sheet(sheet, 'turn')
 else:
     heads = stand(0 if view == 'pair' else FRAMES - 1)
     print('STONES', [seen(h) for h in heads], 'FEET', seen((0, 0, 0)))

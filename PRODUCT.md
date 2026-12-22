@@ -12,7 +12,7 @@ Wedding guests check the date, find the venue and save the event to their calend
 
 ## Product Purpose
 
-Invite-OnePage brings the Cocktail & Ring Ceremony and Wedding together in one scrolling invitation. Each celebration has its own link from the courtyard and its own illustrated scene.
+Invite-OnePage is one invitation, from one family, to both functions: the Cocktail & Ring Ceremony and the Wedding. It is never two invitations on one page. The family’s words stand once, before either function, with both dates listed in order beneath them. Each function then has its own illustrated scene with the same parts: title, date, time, place, directions and calendar.
 
 ## Capabilities and Constraints
 

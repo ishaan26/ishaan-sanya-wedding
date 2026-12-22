@@ -1,18 +1,20 @@
 <script>
-  import VelvetFilters from './lib/VelvetFilters.svelte';
   import Hero from './lib/Hero.svelte';
+  import Invitation from './lib/Invitation.svelte';
   import CocktailScene from './lib/CocktailScene.svelte';
   import WeddingScene from './lib/WeddingScene.svelte';
   import Closing from './lib/Closing.svelte';
   import Sound from './lib/Sound.svelte';
-  import { cocktail, wedding } from './lib/events.js';
+  import { family, cocktail, wedding } from './lib/events.js';
 </script>
 
-<VelvetFilters />
+<!-- One invitation: the cover, the family's words and both dates, the two celebrations in order, the family's closing.
+     How one scene becomes the next is at the end of app.css. -->
 <main>
-  <Hero />
+  <Hero dates={[cocktail, wedding]} {family} />
+  <Invitation {family} events={[cocktail, wedding]} />
   <CocktailScene ev={cocktail} />
-  <WeddingScene ev={wedding} />
+  <WeddingScene ev={wedding} {family} />
 </main>
-<Closing />
+<Closing {family} />
 <Sound />

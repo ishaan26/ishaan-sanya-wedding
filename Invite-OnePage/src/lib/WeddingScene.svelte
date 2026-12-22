@@ -2,21 +2,20 @@
   import Venue from './Venue.svelte';
   import Countdown from './Countdown.svelte';
   import { arrive, reveal } from './arrive.js';
+  import { sway } from './sway.js';
 
   // An ivory palace hall at night. Every piece stands at its own depth and one camera walks past them all,
   // so near arches go by faster than far ones. The invitation hangs under the last arch, and the names stay
   // in sight all the way to it.
-  let { ev } = $props();
-  let scene;
-  const names = $derived(ev.title.split(' & '));
+  let { ev, family } = $props();
   const arches = [0, 1, 2, 3];
   const bays = arches.slice(0, -1);
   const last = bays.length - 1; // everything before this is behind the guest once they have arrived
 </script>
 
 {#snippet couple()}
-  <span class="lead">{ev.lead}</span>
-  <span class="names">{names[0]}{#if names[1]} <span class="amp">&amp;</span> {names[1]}{/if}</span>
+  <span class="lead">{ev.title} of</span>
+  <span class="names">{family.couple[0]} <span class="amp">&amp;</span> {family.couple[1]}</span>
 {/snippet}
 
 {#snippet arch(n, more)}
@@ -37,27 +36,9 @@
   </picture>
 {/snippet}
 
-<section class="wedding" aria-label={ev.name} style:--bays={bays.length} bind:this={scene}>
-  <!-- The families' words end on "their son", and the names finish the sentence. They stand in the first arch and rise
-       away as the walk begins. Where nothing can follow the scroll, that arch (the porch) stands still above the last one. -->
-  <div class="family">
-    <div class="porch" aria-hidden="true">
-      {@render arch(0)}
-      {@render hang(0)}
-      {#each ['left', 'right'] as side (side)}{@render candles(0, side)}{/each}
-    </div>
-    <div class="lines">
-      <p>With the blessings of</p>
-      {#each ev.blessings as [one, two] (one)}
-        <p class="elders">{one} &amp; {two}</p>
-      {/each}
-      <p class="hosts">{ev.hosts}</p>
-      <p>joyfully invite you to celebrate the wedding of their son</p>
-    </div>
-  </div>
+<section class="scene brief wedding" aria-label={ev.title} style:--bays={bays.length}>
   <div class="spot" id={ev.id}></div>
-
-  <div class="stage" {@attach arrive}>
+  <div class="pin stage" {@attach arrive}>
     <div class="space" aria-hidden="true"><div class="walk"><div class="floor"></div></div></div>
 
     <div class="space">
@@ -67,12 +48,14 @@
         <div class="letter">
           <h2 class="title">{@render couple()}</h2>
           <div class="garland">
-            <img src="art/wedding/hall/garland.webp" alt="" width="900" height="900" loading="lazy" decoding="async">
-            <time class="date" datetime={ev.start}>
-              <span>{ev.weekday}</span>
-              <span class="day">{ev.num}</span>
-              <span>{ev.month} {ev.year}</span>
-            </time>
+            <div class="wreath">
+              <img src="art/wedding/hall/garland.webp" alt="" width="900" height="900" loading="lazy" decoding="async" {@attach sway}>
+              <time class="date" datetime={ev.start}>
+                <span>{ev.weekday}</span>
+                <span class="day">{ev.num}</span>
+                <span>{ev.month} {ev.year}</span>
+              </time>
+            </div>
           </div>
           <div class="place" onfocusin={reveal}><Venue {ev} /></div>
           <div class="countdown"><Countdown to={ev.t0} until={ev.t1} /></div>
@@ -99,55 +82,37 @@
 
     <div class="welcome">
       <p class="title" aria-hidden="true">{@render couple()}</p>
-      <button class="cue" onclick={() => scene.scrollIntoView({ block: 'end' })}>
-        Venue &amp; time
-        <svg viewBox="0 0 36 14" width="32" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-          <path d="M2 2Q12 3 18 11Q24 3 34 2" />
-        </svg>
-      </button>
     </div>
   </div>
 </section>
 
 <style>
-  /* The families' words, in the first arch: their last line ends at --line. */
-  .family { position: relative; z-index: 2; height: var(--H); background: var(--night); }
-  .porch { position: absolute; inset: 0; overflow: hidden; }
-  .lines {
-    position: absolute; bottom: calc(100% - var(--line) - var(--sink, 7) * var(--u)); left: calc(50% - var(--way) * .42); width: calc(var(--way) * .84);
-    display: grid; justify-items: center; row-gap: calc(.7 * var(--u)); padding-bottom: calc(1.2 * var(--u)); text-align: center;
-    color: var(--on); font: 600 var(--words)/1.2 var(--serif); font-variant-numeric: lining-nums;
-  }
-  .lines p { max-width: 21em; text-wrap: balance; }
-  .lines .elders { font-size: var(--elders); color: #dcc09a; white-space: nowrap; }
-  .lines .hosts { margin-top: calc(1.6 * var(--u)); font-size: var(--hosts); line-height: 1.05; }
-  /* The dark runs over the join with the next arch, and over the end of the scene before this one. */
-  .family::after { content: ''; position: absolute; inset: calc(100% - 8 * var(--u)) 0 -12svh; background: linear-gradient(transparent, var(--night) 40%, transparent); pointer-events: none; }
-  .wedding::before { content: ''; position: absolute; z-index: 2; inset: 0 0 auto; height: 24svh; background: linear-gradient(var(--night), transparent); pointer-events: none; }
-
   /* The hall is measured on the picture the guest ends on. --H is its height, and depths are in the same unit:
      an arch at --gap stands that many screen heights behind the one before it. */
   .wedding {
-    position: relative; --H: max(100svh, 560px); --u: calc(var(--H) / 100);
+    --layer: 2; --long: 462; --H: max(100svh, 560px); --u: calc(var(--H) / 100);
     --base: 93;                                  /* where the floor meets the last arch, in hundredths of the height */
     --eye: 60;                                   /* eye level, where everything in the distance meets */
     --gap: .55; --start: .25;                    /* between two arches; how far back the walk begins */
     --aw: 110vw; --ah: calc(103 * var(--u));      /* the arch picture, without its extra wall and reflection */
     --leaf: .19; --side: .15; --over: .4; --open: .45;/* extra wall at each side and above; share of the width that is open */
     --way: calc(var(--aw) * var(--open)); --lamps: 43% 0 17%; --halo: calc(34 * var(--u)); --hang: 902 / 912; --low: 28; --last: 37;
-    --line: calc(48 * var(--u)); --words: min(calc(2.9 * var(--u)), calc(var(--way) * .047)); --elders: min(calc(3.5 * var(--u)), calc(var(--way) * .047)); --hosts: min(calc(5.4 * var(--u)), calc(var(--way) * .096)); /* the families' lines, never wider than the first arch */
-    --night: #05091a; --ivory-lit: #f8eddc;
-    --on: var(--ivory-lit); --on-soft: #e6d6c2; --fill: var(--ivory-lit); --fill-hover: #fff; --on-fill: #33211f;
-    --wine: var(--ivory-lit); --wine-deep: var(--ivory-lit); /* the countdown's own two colours */
+    --line: calc(38 * var(--u)); /* where the names stand when the walk begins */
+    --wine: var(--on); --wine-deep: var(--on); /* the countdown's own two colours */
     --ring: calc(21 * var(--u));
+    --big: min(var(--way) * 1.3, 70 * var(--u)); --sink: calc(19 * var(--u)); /* the garland while it fills the arch: its picture's width, and how much lower it hangs */
     --top: calc(15.5 * var(--u)); --lead: calc(2.7 * var(--u)); --names: min(calc(6.6 * var(--u)), calc(var(--way) * .1));
     --large: 1.45; --lift: calc(13 * var(--u)); /* the names at the door: how much larger, and how much lower */
     --venue-items: center; --venue-text: center;
     --venue-time: calc(2.8 * var(--u)); --venue-place: min(calc(4.6 * var(--u)), calc(var(--way) * .089));
     --venue-near: calc(.9 * var(--u)); --venue-gap: calc(1.8 * var(--u)); --venue-btn: clamp(44px, calc(5 * var(--u)), 52px);
-    background: var(--night);
     --count-size: calc(4 * var(--u)); --count-words: calc(2.2 * var(--u)); --count-gap: 1.6rem;
   }
+  .spot { position: absolute; top: 0; }
+  @media (max-height: 499.98px) { .spot { top: calc(11 * var(--u)); } } /* from the names to the buttons */
+  /* Where the scenes stand one below the other, the night runs over both joins. */
+  .wedding::before, .wedding::after { content: ''; position: absolute; z-index: 2; inset: 0 0 auto; height: 16svh; background: linear-gradient(var(--night), transparent); pointer-events: none; }
+  .wedding::after { inset: auto 0 0; height: 9svh; rotate: 180deg; }
   .stage { position: relative; height: var(--H); overflow: hidden; overflow: clip; isolation: isolate; background: var(--night); color: var(--on); }
   .space { position: absolute; inset: 0 0 auto; height: var(--H); perspective: var(--H); perspective-origin: 50% calc(var(--eye) * 1%); }
   .walk { position: absolute; inset: 0; transform-style: preserve-3d; transform: translateZ(calc(var(--bays) * var(--gap) * var(--H))); }
@@ -234,13 +199,15 @@
   .title { font: 600 1rem/1.05 var(--serif); display: grid; justify-items: center; text-align: center; margin: 0; }
   .lead { font-size: var(--lead); }
   .names { white-space: nowrap; font-size: var(--names); }
-  .amp { margin-left: .16em; font-size: .84em; color: #dcc09a; }
+  .amp { font-size: .84em; color: var(--on-gold); }
   .letter {
     --z: calc(var(--bays) * var(--gap)); inset: var(--top) 0 calc(20 * var(--u)); display: grid; justify-items: center; align-content: space-between;
     text-align: center;
   }
-  .garland { position: relative; width: var(--ring); container-type: inline-size; }
-  .garland img { width: 100%; height: auto; }
+  .garland { position: relative; width: var(--ring); aspect-ratio: 1; }
+  /* Until the venue is due the garland and its date fill the open arch. Then they draw up into their place. */
+  .wreath { position: absolute; left: 0; top: 0; width: 100%; container-type: inline-size; }
+  .wreath img { width: 100%; height: auto; } /* sway.js draws over it, on a string */
   .date {
     position: absolute; inset: 0 0 12%; display: grid; place-content: center;
     font: 600 max(.75rem, 7.6cqw)/1.05 var(--serif); font-variant-numeric: lining-nums;
@@ -248,7 +215,6 @@
   .day { font-size: 34cqw; line-height: .88; margin-bottom: .5cqw; }
   .place :global(.addr) { line-height: 1.4; }
   .place :global(.place) { margin-top: .25rem; }
-  .place :global(.btn) { border-radius: 3px; border-width: 1px; }
   .countdown :global(.count) { gap: calc(.7 * var(--u)); }
   .countdown :global(.l) { margin: 0; font-size: .85rem; color: var(--on); }
   .countdown :global(.cap) { color: var(--on-soft); }
@@ -264,7 +230,7 @@
     .wedding {
       --H: max(100svh, 600px); --gap: .42; --aw: min(106vw, calc(66 * var(--u))); /* on a tablet the roses must stay round */ --ah: calc(109 * var(--u)); --side: .22; --over: .15; --open: .738; --lamps: 48% 0 29%; --halo: calc(22 * var(--u)); --hang: 761 / 1200; --low: 32; --last: 40; --leaf: .16; --ring: calc(22.5 * var(--u));
       --top: calc(16.5 * var(--u)); --lead: calc(2.3 * var(--u)); --names: min(calc(4.8 * var(--u)), 9.8vw); --large: 1.12;
-      --line: calc(55 * var(--u)); --words: min(calc(2.5 * var(--u)), calc(var(--way) * .057)); --elders: min(calc(2.75 * var(--u)), calc(var(--way) * .057)); /* each couple fits on one line between the garlands */ --hosts: min(calc(3.9 * var(--u)), 7.5vw);
+      --line: calc(43 * var(--u)); --sink: calc(18 * var(--u));
       --venue-time: calc(2.8 * var(--u)); --venue-place: min(calc(3.8 * var(--u)), 7vw);
       --venue-btn: 46px; --count-gap: 1.1rem; --count-size: calc(3.9 * var(--u)); --count-words: calc(2.2 * var(--u));
     }
@@ -295,12 +261,6 @@
     .welcome .names { font-size: calc(var(--names) * var(--large)); }
     .welcome .lead { font-size: calc(var(--lead) * var(--large)); }
     .letter > .title { opacity: 0; }
-    .cue {
-      display: none; justify-items: center; gap: .3rem; padding: .5rem 1.8rem; pointer-events: auto; cursor: pointer;
-      color: var(--on); background: radial-gradient(closest-side, #05091ab3 60%, transparent); /* a lantern can hang right behind it */ border: 0; font: 500 1rem/1.3 var(--sans); text-shadow: inherit;
-    }
-    .cue:hover { color: #fff; text-decoration: underline; text-underline-offset: .2em; }
-
     .walk { --from: 8; --to: 84; animation-name: walk; will-change: transform; }
     .passed { display: block; }
     .night { display: block; --from: calc(3 + var(--n) * 6); --to: calc(17 + var(--n) * 6); animation-name: light; }
@@ -313,15 +273,15 @@
     }
     .door { --z: .3; }
     :is(.arch, .hang).final { --from: 74; --to: 83; animation-name: clear; } /* its edges would still show in the corners */
-    .cue { --from: 4; --to: 14; animation-name: leave; }
-    .place { --from: 72; --to: 86; animation-name: arrive; }
-    .countdown { --from: 78; --to: 91; animation-name: arrive; }
+    .wreath { --from: 72; --to: 86; animation-name: draw-up; }
+    .place { --from: 80; --to: 92; animation-name: arrive; }
+    .countdown { --from: 84; --to: 95; animation-name: arrive; }
 
-    .walk, .night, .night::before, .arch, .hang, .door, .lantern, .candles, .welcome .title, .cue, .place, .countdown {
+    .walk, .night, .night::before, .arch, .hang, .door, .lantern, .candles, .welcome .title, .wreath, .place, .countdown {
       animation-timing-function: linear; animation-fill-mode: both; animation-play-state: paused;
       animation-delay: calc(var(--from) * .095s); animation-duration: calc((var(--to) - var(--from)) * .095s);
     }
-    .stage:global(.in) :is(.walk, .night, .arch, .hang, .door, .lantern, .candles, .welcome .title, .cue, .place, .countdown) { animation-play-state: running; }
+    .stage:global(.in) :is(.walk, .night, .arch, .hang, .door, .lantern, .candles, .welcome .title, .wreath, .place, .countdown) { animation-play-state: running; }
     .stage:global(.in) .night::before { animation-play-state: running; }
     @keyframes walk {
       from { transform: translateZ(calc(-1 * var(--start) * var(--H))); }
@@ -333,52 +293,58 @@
     @keyframes past { from { visibility: visible; } 90%, to { visibility: hidden; } }
     @keyframes settle { from { transform: none; } }
     @keyframes gather { from { transform: translateY(var(--fall)); } 18% { transform: none; } }
-    @keyframes rise { to { transform: translateY(calc(-1 * var(--fall))); } }
-    @keyframes show { from { opacity: 0; } }
     @keyframes leave { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+    @keyframes draw-up { from { width: var(--big); left: calc(50% - var(--big) / 2); top: calc(var(--ring) / 2 + var(--sink) - var(--big) / 2); } }
     @keyframes arrive { from { opacity: 0; pointer-events: none; } to { opacity: 1; pointer-events: auto; } } /* still reachable by keyboard */
 
     .lantern::before, .candles::before, .arch::before { animation: flicker 3.4s calc(var(--n) * -1.3s + var(--x, .4) * .8s - 2s) ease-in-out infinite; }
     @keyframes flicker { 0%, 100% { opacity: .82; } 23% { opacity: 1; } 41% { opacity: .74; } 68% { opacity: .95; } }
 
     @supports (animation-timeline: view()) {
-      /* The Wedding link lands on the finished invitation. */
-      .wedding { --tall: max(100lvh, var(--H)); --long: 300svh; --start: 0; height: calc(var(--tall) + var(--long)); view-timeline: --hall block; }
-      .spot { scroll-margin-top: calc(11svh - var(--long)); }
-      .stage { position: sticky; top: 0; height: var(--tall); } /* the floor runs on under a phone's toolbar when it slides away */
-
-      /* The whole invitation stands in the first arch: the families' lines, then the names at --line. */
-      .wedding { --fall: calc(var(--line) - var(--top) - var(--lift) - var(--lead) * var(--large) * 1.05); }
-      .family { position: sticky; top: 0; height: 0; --sink: 0; pointer-events: none; }
-      .porch, .family::after { display: none; }
-      .lines { --from: 3; --to: 13; animation-name: rise; }
-      .lines p { --from: calc(3 + var(--i, 0) * 1.3); --to: calc(var(--from) + 4); animation-name: leave; }
-      .lines p:nth-child(2) { --i: 1; } .lines p:nth-child(3) { --i: 2; } .lines p:nth-child(4) { --i: 3; } .lines p:nth-child(5) { --i: 4; }
+      .wedding { --tall: max(100lvh, var(--H)); --start: 0; --fall: calc(var(--line) - var(--top) - var(--lift) - var(--lead) * var(--large) * 1.05); }
+      .spot { top: 355svh; }
+      .wedding::before, .wedding::after { display: none; }
+      .stage { height: var(--tall); } /* the floor runs on under a phone's toolbar when it slides away */
       .welcome .title { --from: 3; animation-name: gather; }
-      .welcome .lead { --from: 12; --to: 17; animation-name: show; } /* only once "the wedding of their son" has gone */
-      .cue { display: grid; transform: translateY(var(--fall)); }
-      /* Behind the words the hall is still dark. Only the candles on its floor show. */
+      /* The walk waits until the scene before has nearly gone: a move at 0 to 100 stands 60 + 3 times that far down the scroll. */
+      /* At first the hall is still dark. Only the candles on its floor show. */
       .dusk {
         --z: .025; display: block; position: absolute; left: calc(50% - var(--way) * .55); width: calc(var(--way) * 1.1); top: 0; height: calc(var(--base) * var(--u));
-        transform: translateZ(calc(var(--z) * -1 * var(--H))); background: linear-gradient(to top, transparent 4%, #05091ae6 32%, #05091af2); --from: 5; --to: 20; animation-name: leave;
+        transform: translateZ(calc(var(--z) * -1 * var(--H))); background: linear-gradient(to top, transparent 4%, #05091ae6 32%, #05091af2); --from: -20; --to: -4; animation-name: leave; /* lit by the time it is seen through his ring */
       }
-      .walk, .night, .night::before, .arch, .hang, .dusk, .door, .lantern, .candles, .lines, .lines p, .welcome .title, .welcome .lead, .cue, .place, .countdown {
+      .walk, .night, .night::before, .arch, .hang, .dusk, .door, .lantern, .candles, .welcome .title, .wreath, .place, .countdown {
         animation-timing-function: linear; animation-fill-mode: both; animation-duration: auto; animation-delay: 0s; animation-play-state: running;
-        animation-timeline: --hall; animation-range: contain calc(var(--from) * 1%) contain calc(var(--to) * 1%);
+        animation-timeline: --scene; animation-range: contain calc((60 + var(--from) * 3) / var(--long) * 100%) contain calc((60 + var(--to) * 3) / var(--long) * 100%);
       }
       /* The hall is only kept in memory near the screen: from most of a screen before it, so it is drawn by the time it arrives. The letter stays, so its buttons can be reached by keyboard. */
       .walk {
         visibility: hidden; animation-name: walk, near; animation-fill-mode: both, none;
-        animation-range: contain calc(var(--from) * 1%) contain calc(var(--to) * 1%), cover -80svh cover calc(100% + 80svh);
+        animation-range: contain calc((60 + var(--from) * 3) / var(--long) * 100%) contain calc((60 + var(--to) * 3) / var(--long) * 100%), cover -80svh cover calc(100% + 80svh);
       }
       .letter { visibility: visible; }
+      /* It shows once the names have risen clear of where it hangs. */
+      .wreath {
+        animation-name: draw-up, come; animation-fill-mode: both, both;
+        animation-range: contain calc((60 + var(--from) * 3) / var(--long) * 100%) contain calc((60 + var(--to) * 3) / var(--long) * 100%), contain calc(105 / var(--long) * 100%) contain calc(140 / var(--long) * 100%);
+      }
+      /* The names are there to be seen through the ring as it opens. At the end all the writing goes before the hall does. */
+      .welcome, .letter {
+        animation-name: come, gone; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both, forwards; animation-timeline: --scene;
+        animation-range: contain calc(50 / var(--long) * 100%) contain calc(66 / var(--long) * 100%), contain calc(384 / var(--long) * 100%) contain calc(406 / var(--long) * 100%);
+      }
+      .letter { animation-name: none, gone; }
+      .place { /* and its buttons go with it, so nobody taps them on the closing */
+        animation-name: arrive, gone; animation-fill-mode: both, forwards;
+        animation-range: contain calc((60 + var(--from) * 3) / var(--long) * 100%) contain calc((60 + var(--to) * 3) / var(--long) * 100%), contain calc(384 / var(--long) * 100%) contain calc(406 / var(--long) * 100%);
+      }
+      @keyframes come { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes gone { from { opacity: 1; } to { opacity: 0; pointer-events: none; } }
       .passed { animation-fill-mode: forwards; }
       @keyframes near { from, to { visibility: visible; } }
-      .wedding:has(.stage :global(:focus-visible:not(.cue))) :is(.family, .dusk) { display: none; }
-      .stage:has(:global(:focus-visible:not(.cue))) .welcome .lead { animation: none; }
+      .stage:has(:global(:focus-visible)) .dusk { display: none; }
     }
     /* Someone using the keyboard gets the finished invitation at once. */
-    .stage:has(:global(:focus-visible:not(.cue))) :is(.cue, .night) { display: none; }
-    .stage:has(:global(:focus-visible:not(.cue))) :is(.walk, .welcome .title, .place, .countdown) { animation: none; }
+    .stage:has(:global(:focus-visible)) .night { display: none; }
+    .stage:has(:global(:focus-visible)) :is(.walk, .welcome .title, .wreath, .place, .countdown) { animation: none; }
   }
 </style>

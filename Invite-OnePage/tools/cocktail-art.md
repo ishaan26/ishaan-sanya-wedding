@@ -38,7 +38,9 @@ To rebuild from Invite-OnePage (Blender 5.3, about six minutes on an M5; run the
 blender -b -P tools/rings.py -- /tmp pair 1120 128 "$PWD/tools/rings.blend"
 blender -b -P tools/rings.py -- /tmp date 1120 96
 blender -b -P tools/rings.py -- /tmp turn 560 24
-cp /tmp/pair.webp /tmp/date.webp /tmp/turn.webp public/art/cocktail/
+blender -b -P tools/rings.py -- /tmp dive 560 24
+blender -b -P tools/rings.py -- /tmp face 2240 64
+cp /tmp/pair.webp /tmp/date.webp /tmp/turn.webp /tmp/dive.webp /tmp/face.webp public/art/cocktail/
 ```
 
 The WebP files come out at their final size and quality. The last argument of the first command saves the editable scene. To look at a few views only, name them: `turn 320 12 0,11,23,35`. With 0 samples it renders nothing and just checks that the rings do not touch.
@@ -47,4 +49,7 @@ The WebP files come out at their final size and quality. The last argument of th
 - `turn.webp` is the turn: 36 views, six across and six down, from `pair.webp` to `date.webp`. The page steps through it as the guest scrolls.
 - `date.webp` is the last view, with his ring facing the guest. The script prints where its opening is; `.date` in `CocktailScene.svelte` uses those numbers.
 
-If the angles or the frame change, render all three again.
+- `dive.webp` is the way out to the wedding: 36 views from `date.webp`, the pair going round together until his ring faces the guest squarely, photographed a quarter wider. The script prints where his opening is in each; the `spin` keyframes in `CocktailScene.svelte` hold those numbers.
+- `face.webp` is its last view, large enough to go through.
+
+If the angles or the frame change, render them all again.

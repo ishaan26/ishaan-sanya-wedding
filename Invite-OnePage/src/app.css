@@ -15,15 +15,23 @@
 
 :root {
   --ivory: #fbf4e9;
-  --cream: #fbeadc; /* writing on wine */
+  --cream: #fbeadc; /* writing on the night */
   --wine: #7b1a33;
   --wine-deep: #4a1020;
   --midnight: #071934;
+  --night: #05091a;
   --ink: #45222b;
   --gold: #a87c32;
   --serif: 'Cormorant Upright', 'Cormorant Garamond', Georgia, serif;
   --sans: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Writing and buttons after dark. Every scene from the curtain to the closing uses these. */
+  --on: var(--cream); --on-soft: #e6d6c2; --on-gold: #e8c993;
+  --fill: var(--cream); --fill-hover: #fff; --on-fill: var(--midnight);
+
+  --tall: 100lvh; /* a pinned scene runs on under a phone's toolbar when it slides away */
+  --join: 0;                     /* how long two scenes share the screen, in hundredths of its height */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -50,3 +58,32 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* One journey. Each .scene lies on top of the next one, and its .pin stays on screen while the guest scrolls through it.
+   For the last --join of its way the next scene is already standing still behind it, and it gives way to that one.
+   --long is how far the guest scrolls through a scene, joins included, in hundredths of the screen. Moves inside a scene
+   use the same measure and the same timeline, --scene.
+   A .brief scene is too tall for very short screens: there it is simply part of the page.
+   With reduced motion, and in browsers that cannot tie motion to the scroll, the scenes stand still, one below the other. */
+.scene { position: relative; z-index: var(--layer); }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .scene:not(.brief) { height: calc(var(--tall) + var(--long) * 1svh); view-timeline: --scene block; }
+    .scene:not(.brief) > .pin { position: sticky; top: 0; height: var(--tall); }
+    @media (min-height: 500px) {
+      :root { --join: 80; }
+      .scene.brief { height: calc(var(--tall) + var(--long) * 1svh); view-timeline: --scene block; }
+      .scene.brief > .pin { position: sticky; top: 0; height: var(--tall); }
+      /* A scene that has given way still lies on top, so it must let taps through to the one below. */
+      main > .scene { margin-bottom: calc(-1 * (var(--tall) + var(--join) * 1svh)); pointer-events: none; }
+      main > .scene > .pin { pointer-events: auto; }
+      /* Longhands only: the build tool turns a nameless `animation:` line into `animation: none`. */
+      main > .scene > .pin {
+        animation-name: give-way; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both;
+        animation-timeline: --scene;
+        animation-range: contain calc((var(--long) - var(--join) + 6) / var(--long) * 100%) contain calc((var(--long) - 10) / var(--long) * 100%);
+      }
+    }
+  }
+}
+@keyframes give-way { from { opacity: 1; } to { opacity: 0; pointer-events: none; } }

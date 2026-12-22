@@ -5,7 +5,7 @@
 ## What is here
 | Folder | What it is |
 |---|---|
-| `Invite-OnePage/` | The new one-page invitation for the Cocktail & Ring Ceremony (Sat 6 Feb 2027) and the Wedding (Tue 9 Feb 2027). Svelte 5 + Vite. A preview, not yet published. See its README. |
+| `Invite-OnePage/` | The new one-page invitation: one invitation to both the Cocktail & Ring Ceremony (Sat 6 Feb 2027) and the Wedding (Tue 9 Feb 2027). Svelte 5 + Vite. A preview, not yet published. See its README. |
 
 ## Publishing
 `Invite-OnePage` is ready to replace the old seven-invitation site but is not live yet. Vercel publishes the `main` branch of `thesakshamgoel/ishaan-sanya-wedding` to https://ishaan-sanya-wedding.in, and its folder setting still has to change. Someone with access to that Vercel project (Saksham) does this:

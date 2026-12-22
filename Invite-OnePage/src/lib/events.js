@@ -15,16 +15,13 @@ const pick = id => {
   return { ...e, weekday, num, month, year: 2027, ics: `${id}.ics`, map: MAP_LINKS[id] || e.map };
 };
 
-export const cocktail = {
-  ...pick('cocktail'),
-  title: 'Cocktail & Ring Ceremony',
-  names: 'Sarthak & Akshita, Tushar and Saksham',
-  lead: 'invite you to the',
-};
-export const wedding = {
-  ...pick('wedding'),
+// One invitation from one family, for both functions: these words stand once, before either of them.
+export const family = {
   blessings: [['Smt. Saroj Goel', 'Late Sh. V.G. Goel'], ['Sh. M.L. Garg', 'Smt. Krishna Garg']],
   hosts: 'Anu and Rajesh Goel',
-  title: 'Ishaan & Sanya',
-  lead: 'The Wedding of',
+  invite: 'joyfully invite you to celebrate the wedding of their son', // the couple's names finish the sentence
+  couple: ['Ishaan', 'Sanya'],
+  with: 'Sarthak & Akshita, Tushar and Saksham', // sign the closing with the hosts
 };
+export const cocktail = { ...pick('cocktail'), title: 'Cocktail & Ring Ceremony' };
+export const wedding = { ...pick('wedding'), title: 'The Wedding' };
