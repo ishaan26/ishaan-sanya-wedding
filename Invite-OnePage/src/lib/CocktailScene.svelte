@@ -22,7 +22,8 @@
     </div>
 
     <div class="title">
-      <p>{ev.lead}</p>
+      <p class="names">{ev.names}</p>
+      <p class="lead">{ev.lead}</p>
       <h2>{ev.title}</h2>
     </div>
 
@@ -39,8 +40,12 @@
 
     <div class="details" onfocusin={reveal}><Venue {ev} /></div>
 
-    <div class="drape left"><img src="art/cocktail/a/velvet.webp" alt="" loading="lazy" decoding="async"></div>
-    <div class="drape right"><img src="art/cocktail/a/velvet.webp" alt="" loading="lazy" decoding="async"></div>
+    {#each ['left', 'right'] as side}
+      <picture class="drape {side}">
+        <source media="(max-aspect-ratio: 4/5)" srcset="art/cocktail/m/curtain.webp">
+        <img src="art/cocktail/a/curtain.webp" alt="" loading="lazy" decoding="async">
+      </picture>
+    {/each}
   </div>
 </section>
 
@@ -62,20 +67,20 @@
   @media (max-aspect-ratio: 1/1) {
     .cocktail {
       --aside: 0px;
-      --size: min(112vw, 47svh); --feet: 56svh;
+      --size: min(112vw, 44svh); --feet: 56svh;
       --rings-open: 0, 25svh; --rings-small: .86;
-      --title-open: 0, min(-16svh, -1svh - 30vw); --title-over: 0, -31svh; --title-end: 0, -38.5svh; --title-small: .84;
+      --title-open: 0, min(-16svh, -1svh - 30vw); --title-over: 0, -31svh; --title-end: 0, -38svh; --title-small: .84;
       --palace-end: 0, -23svh; --palace-big: 1.16;
       --words: 60.5svh;
     }
   }
-  @media (max-aspect-ratio: 1/1) and (min-width: 600px) { .cocktail { --title-small: .7; --title-end: 0, -39.5svh; } }
+  @media (max-aspect-ratio: 1/1) and (min-width: 600px) { .cocktail { --title-small: .77; } }
   /* Small phones, and phones held sideways. */
   @media (max-height: 640px) {
     .cocktail { --venue-time: 1.4rem; --venue-place: 2rem; --venue-gap: .9rem; --venue-near: .4rem; --venue-btn: 44px; }
   }
   @media (max-height: 640px) and (max-aspect-ratio: 1/1) {
-    .cocktail { --size: min(100vw, 42svh); --feet: 52svh; --words: 55svh; --title-end: 0, -39.5svh; --title-small: .78; --palace-end: 0, -27svh; }
+    .cocktail { --size: min(100vw, 39svh); --feet: 52svh; --words: 55svh; --title-end: 0, -38.5svh; --title-small: .78; --palace-end: 0, -27svh; }
   }
   @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
     .cocktail { --aside: 21vw; --words: 40svh; --title-over: calc(var(--aside) * .6), -33svh; --title-end: var(--aside), -31svh; }
@@ -96,10 +101,18 @@
     position: absolute; z-index: 3; left: 0; top: 50%; width: 100%; padding-inline: 3%;
     transform: translate(var(--title-end)) translateY(-50%) scale(var(--title-small));
     display: grid; justify-items: center; gap: 1svh; text-align: center;
-    font-family: var(--serif); color: var(--cream); text-shadow: 0 .06em .28em #020817; pointer-events: none;
+    font-family: var(--serif); color: var(--cream); text-shadow: 0 2px 5px #020817, 0 .06em .28em #020817; pointer-events: none;
   }
-  .title p { font-size: clamp(1.1rem, min(5.4vw, 4svh), 2.6rem); line-height: 1.1; }
-  h2 { font-weight: 600; font-size: min(11.6vw, 8.9svh, 6rem); line-height: .98; max-width: 6.5em; text-wrap: balance; }
+  .names {
+    font-size: clamp(1.1rem, 3.6svh, 2.3rem); line-height: 1.08; color: #ffdda2;
+    text-wrap: balance;
+  }
+  .lead { font-size: clamp(.95rem, min(4.8vw, 2.9svh), 1.9rem); line-height: 1.1; }
+  h2 { font-weight: 600; font-size: min(8.9svh, 6rem); line-height: .98; max-width: 6.5em; text-wrap: balance; }
+  @media (max-aspect-ratio: 1/1) {
+    h2 { font-size: min(11.6vw, 6.5svh, 6rem); }
+    .names { max-width: 11em; font-size: min(6.8vw, 3.2svh); }
+  }
 
   /* The feet of the rings are three quarters down their square picture, above the reflection.
      In date.webp the rings themselves are centred on 46.5% of the width. */
@@ -121,19 +134,20 @@
   .details { position: absolute; z-index: 1; left: calc(var(--aside) * 2); right: 0; top: var(--words); padding-inline: 1.5rem; }
 
   .drape {
-    position: absolute; z-index: 2; inset-block: 0; width: 50.4%; overflow: hidden; pointer-events: none;
+    position: absolute; z-index: 2; inset-block: 0; width: 50%; overflow: hidden; pointer-events: none;
     background: var(--midnight); filter: drop-shadow(0 10px 18px rgb(3 14 45 / 0.45));
-    transform: translateX(var(--exit)) scaleX(.26); border-radius: 0 0 50% 50%;
+    transform: translateX(var(--exit)) scaleX(.55);
   }
-  .left { left: 0; transform-origin: 0 0; --exit: -27%; }
-  .right { right: 0; transform-origin: 100% 0; --exit: 27%; }
-  .drape img { width: 100%; height: 100%; filter: url(#sapphire) brightness(.58); }
-  .right img { transform: scaleX(-1); }
+  .left { left: 0; transform-origin: 0 0; --exit: -56%; }
+  .right { right: 0; transform-origin: 100% 0; --exit: 56%; }
+  /* Each half shows its own side of a single, continuous photograph. */
+  .drape img { width: 200%; max-width: none; height: 100%; }
+  .right img { margin-left: -100%; }
 
   @media (prefers-reduced-motion: no-preference) {
     /* Every move starts and stops at a point between 0 and 100 on the one timeline. */
     .palace, .title, .rings { --from: 0; --to: 100; }
-    .drape { --from: 3; --to: 32; }
+    .drape { --from: 9; --to: 35; }
     .first, .turn, .turn img, .last { --from: 46; --to: 80; }
     .bokeh { --from: 48; --to: 74; }
     .date { --from: 80; --to: 88; }
@@ -168,17 +182,17 @@
     }
     /* One title all the way: on the velvet, above the rings, over his diamond as it swings by, then beside them. */
     @keyframes rise {
-      0%, 4% { transform: translate(0, 0) translateY(-50%) scale(1); animation-timing-function: ease-in-out; }
-      20%, 46% { transform: translate(var(--title-open)) translateY(-50%) scale(1); animation-timing-function: ease-in; }
+      0%, 9% { transform: translate(0, 0) translateY(-50%) scale(1); animation-timing-function: ease-in-out; }
+      25%, 46% { transform: translate(var(--title-open)) translateY(-50%) scale(1); animation-timing-function: ease-in; }
       59% { transform: translate(var(--title-over)) translateY(-50%) scale(.9); animation-timing-function: ease-out; }
       76%, 100% { transform: translate(var(--title-end)) translateY(-50%) scale(var(--title-small)); }
     }
     @keyframes near {
-      0%, 6% { transform: translate(calc(var(--aside) - var(--size) * .035), 0) translate(var(--rings-open)) scale(calc(var(--rings-small) * .74)); animation-timing-function: ease-out; }
+      0%, 10% { transform: translate(calc(var(--aside) - var(--size) * .035), 0) translate(var(--rings-open)) scale(calc(var(--rings-small) * .74)); animation-timing-function: ease-out; }
       36%, 46% { transform: translate(calc(var(--aside) - var(--size) * .035), 0) translate(var(--rings-open)) scale(var(--rings-small)); animation-timing-function: ease-in-out; }
       80%, 100% { transform: none; }
     }
-    @keyframes part { from { transform: none; border-radius: 0; animation-timing-function: ease-in-out; } to { transform: translateX(var(--exit)) scaleX(.26); border-radius: 0 0 50% 50%; } }
+    @keyframes part { from { transform: none; animation-timing-function: ease-in-out; } to { transform: translateX(var(--exit)) scaleX(.55); } }
     /* Each picture is fully there before the one it replaces goes, so the rings never thin out. */
     @keyframes go { 0%, 0.1% { opacity: 1; } 0.2%, 100% { opacity: 0; } }
     @keyframes during { 0% { opacity: 0; } 0.1%, 99.9% { opacity: 1; } 100% { opacity: 0; } }
@@ -194,7 +208,7 @@
 
     /* Where the browser can tie motion to the scroll, the scene stays on screen and the guest plays it. */
     @supports (animation-timeline: view()) {
-      .cocktail { height: 420svh; scroll-margin-top: -128svh; view-timeline: --take block; } /* links land with the curtains open */
+      .cocktail { height: 420svh; view-timeline: --take block; }
       .stage { position: sticky; top: 0; }
       .palace, .title, .rings, .drape, .first, .turn, .turn img, .last, .bokeh, .date, .details {
         animation-duration: auto; animation-delay: 0s; animation-play-state: running; animation-timeline: --take;

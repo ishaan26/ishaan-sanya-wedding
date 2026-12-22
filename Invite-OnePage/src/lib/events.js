@@ -18,7 +18,8 @@ const pick = id => {
 export const cocktail = {
   ...pick('cocktail'),
   title: 'Cocktail & Ring Ceremony',
-  lead: 'Please join us for the',
+  names: 'Sarthak & Akshita, Tushar and Saksham',
+  lead: 'invite you to the',
 };
 export const wedding = {
   ...pick('wedding'),
