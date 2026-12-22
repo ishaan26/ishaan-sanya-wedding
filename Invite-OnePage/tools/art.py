@@ -1,3 +1,4 @@
+# Its input, the old site, is only in the git history. To run this again, first do this in the repo root: git checkout ab1c227 -- Invite-Site
 # Cuts the cocktail garlands apart and makes the wedding wall, from the old site. Run in Invite-OnePage:
 # uv run --with pillow python tools/art.py ../Invite-Site/deploy public/art
 import sys

@@ -16,7 +16,7 @@ Invite-OnePage brings the Cocktail & Ring Ceremony and Wedding together in one s
 
 ## Capabilities and Constraints
 
-Keep the couple’s monogram, music controls, directions, calendar links and live wedding countdown. The invitation is a local preview. The earlier seven-event site lives separately in Invite-Site.
+Keep the couple’s monogram, music controls, directions, calendar links and live wedding countdown. The invitation is a local preview. The earlier seven-event site is only in the git history.
 
 ## Evidence on Hand
 

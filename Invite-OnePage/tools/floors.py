@@ -1,3 +1,4 @@
+# Its input, the old site, is only in the git history. To run this again, first do this in the repo root: git checkout ab1c227 -- Invite-Site
 # Fills the holes in the two floor pictures. Run in Invite-OnePage:
 # uv run --with pillow --with opencv-python-headless --with numpy python tools/floors.py
 import cv2,numpy as np

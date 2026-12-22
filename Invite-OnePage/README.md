@@ -1,7 +1,7 @@
 # Invite-OnePage: the one-page invitation
 
 One scrolling page for two functions only: **Cocktail & Ring Ceremony** (Sat 6 Feb 2027) and the **Wedding** (Tue 9 Feb 2027).
-Svelte 5 + Vite. Not published: it is a preview until the family says it goes live. The old seven-invite site lives on only as the finished pages in `../Invite-Site/deploy`.
+Svelte 5 + Vite. Not published: it is a preview until the family says it goes live. The old seven-invite site is only in the git history (see the root README).
 
 ## What the guest sees
 1. The couple’s monogram inside a ring of roses, with their names and dates below. Scrolling through the ring reveals the courtyard and links to both celebrations.
@@ -22,7 +22,7 @@ Browsers that cannot tie motion to the scroll play each scene once instead. With
 
 ## Change something
 - **Date, time, place, map link:** `src/lib/event-data.js`, then `npm run build`.
-  Everything in that file reaches every guest's phone, so it holds these two functions only. All seven, with the home address, are in `../docs/all-seven-events.mjs`.
+  Everything in that file reaches every guest's phone, so it holds these two functions only. The full list of seven is only in the git history: `git show ab1c227:docs/all-seven-events.mjs`.
   The Cocktail is 8 PM onwards. The Cocktail and Wedding map buttons use the Google Maps links in `MAP_LINKS` in `src/lib/events.js`; an empty entry falls back to a map search.
 - **Words on the page:** `src/lib/` (`Hero.svelte`, `CocktailScene.svelte`, `WeddingScene.svelte`, `Venue.svelte`, `Closing.svelte`). The two titles and the names on the cocktail curtain are in `src/lib/events.js`.
 - **Colours and fonts:** `src/app.css` (the `:root` list at the top).
@@ -35,11 +35,13 @@ Browsers that cannot tie motion to the scroll play each scene once instead. With
 The song (`public/art/song.mp3`, Apna Bana Le from 0:06) starts on the guest's first tap anywhere, fades in over 0.8 s and loops. The small button bottom right pauses it. It pauses when the page goes to the background.
 
 ## Putting it on the web (when approved)
-The build works from any folder because paths are relative. For the link preview to show in chat apps it needs the full address:
+`vercel.json` holds the settings for https://ishaan-sanya-wedding.in: install, build, headers and redirects. The steps to go live are in the root README. Ask before publishing.
+The old `/cocktail/` and `/wedding/` links open those sections of this page. The other five old invitations are gone, so their links show `public/404.html`.
 
-    SITE_URL=https://ishaan-sanya-wedding.in/invite/ npm run build
+The build also works from any folder, because its paths are relative. For the link preview to show in chat apps it needs the full address:
 
-then copy `dist/` to wherever it should live. Ask before publishing: a push to `main` goes live in under a minute.
+    SITE_URL=https://example.com/invite/ npm run build
+
 The painted wedding scene uses `public/art/wedding/palace/`. It has three lake views, two sizes of doors and one transparent garland. The lake is an illustration. The map and calendar use the Ramgarh venue in the event data.
 
 The ring of roses and song come from the old site's `front` folder. The earlier wedding scene layers come from its `wedding` folder, `m` for phones and `a` for bigger screens. The two `floor.webp` pictures were retouched by `tools/floors.py` to fill holes other layers used to hide. `tools/art.py` cut the two cocktail garlands and made the wedding wall.

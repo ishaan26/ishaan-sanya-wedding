@@ -1,6 +1,6 @@
 // The facts for the two functions on this page. Times are Indian time. "end" only decides when the countdown stops saying "under way".
 // Everything in this file is sent to every guest's phone, so keep the other functions and the home address out of it.
-// (All seven are in docs/all-seven-events.mjs.)
+// (All seven are only in the git history; see the README.)
 const maps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q), utc = t => new Date(t).toISOString().replace(/[-:]|\.\d+/g, '');
 const cal = (t, a, b, l) => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(t)}&dates=${utc(a)}/${utc(b)}&location=${encodeURIComponent(l)}`;
 export default [
