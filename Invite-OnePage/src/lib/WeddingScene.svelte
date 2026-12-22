@@ -9,6 +9,7 @@
   // in sight all the way to it.
   let { ev, family } = $props();
   const arches = [0, 1, 2, 3];
+  const farthestFirst = [...arches].reverse(); // not toReversed: iOS 15 does not have it, and the whole page would stay blank
   const bays = arches.slice(0, -1);
   const last = bays.length - 1; // everything before this is behind the guest once they have arrived
 </script>
@@ -61,7 +62,7 @@
           <div class="countdown"><Countdown to={ev.t0} until={ev.t1} /></div>
         </div>
 
-        {#each arches.toReversed() as n (n)}
+        {#each farthestFirst as n (n)}
           {#if n < bays.length}
             {#each ['left', 'right'] as side (side)}
               <div class={['lantern', side, n < last ? 'passed' : 'near']} style:--n={n} aria-hidden="true"><img src="art/wedding/hall/lantern.webp" alt="" loading="lazy" decoding="async"></div>
@@ -210,14 +211,20 @@
   .wreath img { width: 100%; height: auto; } /* sway.js draws over it, on a string */
   .date {
     position: absolute; inset: 0 0 12%; display: grid; place-content: center;
-    font: 600 max(.75rem, 7.6cqw)/1.05 var(--serif); font-variant-numeric: lining-nums;
+    font: 600 max(.75rem, calc(var(--ring) * .076))/1.05 var(--serif); font-variant-numeric: lining-nums;
   }
-  .day { font-size: 34cqw; line-height: .88; margin-bottom: .5cqw; }
+  .day { font-size: calc(var(--ring) * .34); line-height: .88; margin-bottom: .5cqw; }
+  /* The writing grows and shrinks with the garland. Browsers without container units (iOS 15) keep the last size, above. */
+  @supports (width: 1cqw) {
+    .date { font-size: max(.75rem, 7.6cqw); }
+    .day { font-size: 34cqw; }
+  }
   .place :global(.addr) { line-height: 1.4; }
   .place :global(.place) { margin-top: .25rem; }
   .countdown :global(.count) { gap: calc(.7 * var(--u)); }
   .countdown :global(.l) { margin: 0; font-size: .85rem; color: var(--on); }
   .countdown :global(.cap) { color: var(--on-soft); }
+  .countdown :global(.done) { max-width: calc(var(--way) * .78); font-size: calc(2.8 * var(--u)); line-height: 1.15; text-wrap: balance; } /* on the day and after it: inside the arch */
 
   @media (max-width: 360px) {
     .wedding { --venue-flow: row; --count-gap: .6rem; }

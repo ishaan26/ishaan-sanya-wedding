@@ -10,10 +10,13 @@
   let hinted = $state(true);   // the soft pulse that says "tap for music", until music has been started or stopped
   let audio;
   let fading = 0;
+  let fixed = false;           // the page cannot set the volume (iPhone, iPad)
   let pausedByPage = false;    // we paused it only because the page went to the background
 
   function fade(to, then) {
     cancelAnimationFrame(fading);
+    // iPhones keep the volume to themselves: there is nothing to fade, so the song must not run on while we wait.
+    if (fixed) return then?.();
     const from = audio.volume, t0 = performance.now();
     const step = now => {
       const k = Math.max(0, Math.min(1, (now - t0) / FADE));
@@ -44,8 +47,11 @@
   function toggle() { playing ? stop() : start(); }
 
   onMount(() => {
-    audio = new Audio(SRC);
-    audio.preload = 'none';
+    audio = new Audio();
+    audio.preload = 'none'; // before the address, or it starts to load at once
+    audio.src = SRC;
+    audio.volume = VOLUME;
+    setTimeout(() => { fixed = audio.volume === 1; }); // a moment later: an iPhone may first repeat what it was told
     audio.addEventListener('ended', () => { audio.currentTime = START; audio.play().catch(() => {}); });
 
     // Get the song ready once the page has settled, so the first tap starts it at once.
@@ -64,8 +70,15 @@
 
     // Music stops when the page goes to the background and comes back when it returns.
     const vis = () => {
-      if (document.hidden && playing) { pausedByPage = true; audio.pause(); }
-      else if (!document.hidden && pausedByPage) { pausedByPage = false; audio.play().catch(() => { playing = false; }); }
+      if (document.hidden) { // also halfway through a fade out, which stands still in the background
+        cancelAnimationFrame(fading);
+        pausedByPage = playing;
+        audio.pause();
+      } else if (pausedByPage) {
+        pausedByPage = false;
+        audio.volume = VOLUME;
+        audio.play().catch(() => { playing = false; });
+      }
     };
     document.addEventListener('visibilitychange', vis);
 
@@ -78,7 +91,7 @@
   });
 </script>
 
-<button class={["sound", hinted && "hint"]} data-sound type="button" aria-pressed={playing} aria-label={playing ? 'Pause the music' : 'Play the music'} onclick={toggle}>
+<button class={["sound", hinted && "hint"]} data-sound type="button" aria-label={playing ? 'Pause the music' : 'Play the music'} onclick={toggle}>
   {#if playing}
     <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
   {:else}

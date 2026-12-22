@@ -12,6 +12,7 @@ export const sway = img => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d'), hands = img.parentElement;
   if (!ctx) return;
+  canvas.width = canvas.height = 1; // square from the start: draw() leaves a canvas of about the right width alone, and a new one is 300 x 150
   canvas.setAttribute('aria-hidden', 'true');
   Object.assign(canvas.style, { position: 'absolute', left: `${-EDGE * 100}%`, top: `${-EDGE * 100}%`, width: `${100 + EDGE * 200}%`, aspectRatio: '1', pointerEvents: 'none' });
 
@@ -25,7 +26,7 @@ export const sway = img => {
   // Only three things move, each slow and well damped: the swing to the side, the give downwards, and the tassel.
   const side = { at: 0, v: 0 }, down = { at: 0, v: 0 }, tail = { at: 0, v: 0 };
 
-  let pieces, frame = 0, then = 0, at = scrollY, speed = 0, seen = false, hand = null;
+  let pieces, gone = false, frame = 0, then = 0, at = scrollY, speed = 0, seen = false, hand = null;
 
   // Each length, straightened so that it lies along the string.
   const cut = () => nodes.map(n => {
@@ -81,8 +82,10 @@ export const sway = img => {
     frame = requestAnimationFrame(step);
   };
 
-  const ready = () => {
-    if (pieces || !img.naturalWidth) return;
+  // Loaded is not yet drawable: until it is decoded, Safari cuts empty pieces from it and the garland is gone.
+  const ready = async () => {
+    await img.decode().catch(() => {});
+    if (pieces || gone || !img.naturalWidth) return;
     pieces = cut();
     img.after(canvas);
     img.style.opacity = 0;
@@ -108,6 +111,7 @@ export const sway = img => {
   io.observe(hands);
 
   return () => {
+    gone = true;
     cancelAnimationFrame(frame); io.disconnect(); canvas.remove(); img.style.opacity = '';
     img.removeEventListener('load', ready);
     hands.removeEventListener('pointerdown', push); hands.removeEventListener('pointermove', push); hands.removeEventListener('pointerleave', leave);

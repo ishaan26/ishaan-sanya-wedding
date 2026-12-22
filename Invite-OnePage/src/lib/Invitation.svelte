@@ -112,7 +112,7 @@
   }
   .programme a:active { opacity: .75; }
   .programme a:focus-visible { outline-color: var(--wine); outline-offset: -4px; border-radius: 1.1rem; }
-  @media (max-width: 370px) {
+  @media (max-width: 370px), (max-height: 499.98px) and (min-width: 640px) and (max-width: 799.98px) {
     .programme { padding-inline: .8rem; }
     .programme a { grid-template-columns: 2.6rem 1fr auto; column-gap: .6rem; }
     .name { font-size: 1.25rem; }
@@ -121,11 +121,13 @@
   /* On very short screens this slides up behind the cover's curtain as that one goes: no page may show above it. */
   @media (max-height: 499.98px) { .stage { box-shadow: 0 -5svh var(--midnight); } }
   /* Phones held sideways: the words, and the dates beside them. */
-  @media (max-height: 499.98px) and (min-width: 560px) {
+  @media (max-height: 499.98px) and (min-width: 640px) {
     .invitation { --top: 16svh; --words: 4.2svh; --elders: 4.4svh; --hosts: 7.4svh; --couple: 11.5svh; }
-    .card { grid-template-columns: auto minmax(0, 23rem); justify-content: center; align-items: center; column-gap: 4vw; }
+    .card { grid-template-columns: auto minmax(0, min(23rem, 48vw)); justify-content: center; align-items: center; column-gap: 4vw; }
+    .words p { max-width: 16em; } /* no wider than the names, so the dates get the room */
   }
-  @media (max-height: 499.98px) and (max-width: 559.98px) {
+  @media (max-height: 499.98px) and (min-width: 640px) and (max-width: 799.98px) { .card { padding-right: 4.2rem; } } /* clear of the sound button */
+  @media (max-height: 499.98px) and (max-width: 639.98px) {
     .stage { height: auto; min-height: 100svh; }
     .card { position: relative; inset: auto; height: auto; padding-block: 5.5rem 3rem; }
     .invitation { --words: 1rem; --elders: 1.05rem; --hosts: 1.7rem; --couple: 2.6rem; }
@@ -148,7 +150,8 @@
       .words p:nth-child(2) { --i: 1; } .words p:nth-child(3) { --i: 1.6; } .words p:nth-child(4) { --i: 2.6; } .words p:nth-child(5) { --i: 3.4; }
       .words p:nth-child(6) { --i: 4.2; } .programme { --i: 5.6; }
       .drape { --from: 170; --to: 240; animation-name: part; filter: drop-shadow(0 10px 18px rgb(3 14 45 / .45)); }
-      @keyframes come { from { opacity: 0; transform: translateY(2.2svh); animation-timing-function: ease-out; } to { opacity: 1; transform: none; } }
+      /* Nothing can be tapped before it can be seen. */
+      @keyframes come { from { opacity: 0; transform: translateY(2.2svh); pointer-events: none; animation-timing-function: ease-out; } to { opacity: 1; transform: none; } }
       @keyframes go { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-5svh); pointer-events: none; } }
       @keyframes part { from { transform: none; animation-timing-function: ease-in-out; } to { transform: translateX(var(--exit)) scaleX(.55); } }
     }

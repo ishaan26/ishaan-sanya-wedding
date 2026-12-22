@@ -25,9 +25,16 @@
   <meta name="twitter:image" content="%SITE_URL%art/og.jpg">
   <link rel="preload" href="fonts/cormorant-upright-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jost-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    .plain { visibility: hidden; animation: plain 0s 6s forwards; max-width: 34rem; margin: 0 auto; padding: 3rem 1.5rem; text-align: center; font: 500 1.1rem/1.5 'Jost', system-ui, sans-serif; color: #45222b; }
+    @keyframes plain { to { visibility: visible; } }
+  </style>
+  <noscript><style>.plain { visibility: visible; animation: none; }</style></noscript>
 </head>
 <body>
   <div id="app"></div>
+  <!-- The same facts in plain writing. main.js takes it away; it shows only if the page's script could not run. -->
+  <div class="plain">%PLAIN%</div>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

@@ -66,7 +66,7 @@
   }
 
   /* Each composition keeps both sides of the arch in frame. */
-  .bg { position: absolute; inset: 0; height: 100svh; z-index: -2; transform-origin: 50% 55%; }
+  .bg { position: absolute; inset: 0; height: 100svh; z-index: -2; transform-origin: 50% 55%; background: var(--ivory); } /* until the picture is here, or the dark curtain below shows */
   .bg img { width: 100%; height: 100%; }
   @media (min-aspect-ratio: 21/10) {
     .bg img { height: 48vw; }
@@ -131,7 +131,7 @@
       .pass { animation-name: through; animation-timing-function: var(--approach); }
       .bg { animation-name: closer; }
       /* The curtain comes up slowly in the opening of the ring, and comes closer until it hangs where the invitation has it. */
-      .curtain { display: block; position: absolute; inset: 0; z-index: -1; animation-name: open, dawn; animation-timing-function: var(--approach), linear; }
+      .curtain { display: block; position: absolute; inset: 0; z-index: -1; background: var(--midnight); animation-name: open, dawn; animation-timing-function: var(--approach), linear; }
       .curtain img { width: 100%; height: 100%; max-width: none; transform-origin: 50% var(--center); animation-name: near; }
       /* A light on the velvet while it is still half there: its dark middle would turn the morning grey. */
       .curtain::after { content: ''; position: absolute; inset: 0; background: #1846b0; mix-blend-mode: screen; animation-name: dim; }

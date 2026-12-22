@@ -12,7 +12,12 @@ export const arrive = node => {
 };
 
 // Someone moving through the page by keyboard can reach a scene's buttons before they are on screen: go to where they are.
-export const reveal = e => { if (e.target.matches(':focus-visible')) e.currentTarget.closest('.scene').querySelector('.spot').scrollIntoView(); };
+// A frame later, because Safari's own scroll to the focused link comes after this event and would cancel ours.
+export const reveal = e => {
+  if (!e.target.matches(':focus-visible')) return;
+  const spot = e.currentTarget.closest('.scene').querySelector('.spot');
+  requestAnimationFrame(() => spot.scrollIntoView());
+};
 
 // Too far to glide: the place opens over this one, in a circle from the link (app.css). Where the browser cannot do that,
 // it is a plain jump.

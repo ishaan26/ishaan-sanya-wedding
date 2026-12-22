@@ -20,7 +20,7 @@
   /* Colours come from the section: --on is the writing, --fill and --on-fill the main button. The --venue- values are
      for a section that needs other sizes; without them these are the page's own. */
   .venue { display: grid; justify-items: center; text-align: center; color: var(--on); }
-  .time { font-family: var(--serif); font-size: var(--venue-time, clamp(1.7rem, 6.4vw, 2.3rem)); line-height: 1.1; }
+  .time { font-family: var(--serif); font-size: var(--venue-time, clamp(1.7rem, 6.4vw, 2.3rem)); line-height: 1.1; font-variant-numeric: lining-nums; }
   .place { font-family: var(--serif); font-size: var(--venue-place, clamp(2.4rem, min(10vw, 12svh), 4rem)); line-height: 1; margin-top: 0.5rem; text-wrap: balance; }
   .addr { font-size: 1.06rem; margin-top: var(--venue-near, 0.9rem); max-width: 24rem; text-wrap: balance; color: var(--on-soft); }
   .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: var(--venue-gap, 2rem); }

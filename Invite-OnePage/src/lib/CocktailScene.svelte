@@ -5,14 +5,15 @@
 
   // The first evening, behind the curtain: one take to the date and venue. Styles below without a moving timeline are the last picture.
   // On a slow connection each picture stays until the one after it has arrived.
+  // Then the way out: the rings go round to face the guest, and the wedding is on the other side of his.
   let turn = $state(false), last = $state(false), dive = $state(false), face = $state(false);
-
-  // The way out: the rings go round to face the guest, and the wedding is on the other side of his.
 </script>
 
-<section class={['scene', 'cocktail', { ready: turn && last && dive && face }]} aria-label={ev.title} {@attach arrive}>
+<!-- "arrive" sits on the stage, whose class never changes: on the section, "ready" would wipe the class it adds. -->
+
+<section class={['scene', 'cocktail', { ready: turn && last && dive && face }]} aria-label={ev.title}>
   <div class="spot" id={ev.id}></div>
-  <div class="pin stage">
+  <div class="pin stage" {@attach arrive}>
     <div class="backdrop">
       <div class="palace">
         <picture>
@@ -82,8 +83,18 @@
     .cocktail { --size: min(100vw, 39svh); --feet: 52svh; --words: 55svh; --title-small: .92; --palace-end: 0, -27svh; }
   }
   @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
-    .cocktail { --aside: 21vw; --words: 38svh; --title-over: calc(var(--aside) * .6), -33svh; --title-end: var(--aside), -29svh; }
+    .cocktail { --aside: 21vw; --words: 35svh; --title-over: calc(var(--aside) * .6), -33svh; --title-end: var(--aside), -30svh; }
   }
+  /* This scene stays pinned however short the screen is, so everything in it has to fit, clear of the sound button. */
+  @media (max-height: 340px) and (min-aspect-ratio: 1/1) {
+    .cocktail { --venue-time: 1.2rem; --venue-place: 1.6rem; --venue-gap: .5rem; --venue-near: .2rem; }
+  }
+  @media (max-height: 290px) and (min-aspect-ratio: 1/1) {
+    .cocktail { --title-end: calc(var(--aside) - 1.5rem), -37svh; --title-small: .7; --words: 25svh; }
+    .cocktail .details { right: 3rem; }
+  }
+  @media (max-width: 360px) and (max-height: 640px) { .cocktail { --venue-flow: row; } }
+  @media (max-width: 360px) and (max-height: 500px) { .cocktail { --feet: 50svh; --words: 52svh; --venue-gap: .5rem; --venue-near: .2rem; } }
 
   .spot { position: absolute; top: 0; }
   .stage { position: relative; height: 100svh; overflow: hidden; overflow: clip; isolation: isolate; }
@@ -110,7 +121,7 @@
      In date.webp the rings themselves are centred on 46.5% of the width. */
   .rings {
     position: absolute; z-index: 1; left: calc(50% - var(--aside) - var(--size) * .465); top: calc(var(--feet) - var(--size) * .75);
-    width: var(--size); height: var(--size); transform-origin: 50% 75%; container-type: inline-size;
+    width: var(--size); height: var(--size); transform-origin: 50% 75%;
   }
   .rings > img, .turn { position: absolute; inset: 0; width: 100%; height: 100%; }
   .turn { overflow: clip; }
@@ -122,13 +133,17 @@
   .sheet img { position: absolute; left: calc(var(--col, 0) * -100%); top: calc(var(--row, 0) * -100%); width: 600%; height: 600%; max-width: none; }
   .face { opacity: 0; }
   /* The opening of his ring, as tools/rings.py prints it. */
-  .date { position: absolute; inset: 20.9% 36.3% 29% 13.4%; display: grid; align-content: center; justify-items: center; font-family: var(--serif); color: var(--cream); line-height: 1; }
-  .date { translate: -1.4cqw .8cqw; }
-  .dow, .mon { font-size: 5.3cqw; }
-  .dow { translate: -1.8cqw 0; } /* clear of her diamond */
-  .num { font-size: 28cqw; line-height: .84; font-variant-numeric: lining-nums; margin-bottom: 1.4cqw; }
+  .date { position: absolute; inset: 20.9% 36.3% 29% 13.4%; display: grid; align-content: center; justify-items: center; font-family: var(--serif); color: var(--cream); line-height: 1; font-variant-numeric: lining-nums; }
+  .date { translate: calc(var(--size) * -.014) calc(var(--size) * .008); }
+  .dow, .mon { font-size: calc(var(--size) * .053); }
+  .dow { translate: calc(var(--size) * -.018) 0; } /* clear of her diamond */
+  .num { font-size: calc(var(--size) * .28); line-height: .84; margin-bottom: calc(var(--size) * .014); }
 
   .details { position: absolute; z-index: 1; left: calc(var(--aside) * 2); right: 0; top: var(--words); padding-inline: 1.5rem; }
+  @media (max-width: 760px) and (min-aspect-ratio: 1/1), (max-width: 360px) and (max-height: 640px) { /* both buttons side by side */
+    .details { padding-inline: .5rem; }
+    .details :global(.btn) { padding-inline: .8rem; font-size: .9rem; }
+  }
 
   @media (prefers-reduced-motion: no-preference) {
     /* Every move starts and stops at a distance scrolled, in hundredths of the screen. 0 is when the curtain begins to part. */
@@ -143,7 +158,7 @@
       animation-timing-function: linear; animation-fill-mode: both; animation-play-state: paused;
       animation-delay: calc(var(--from) * .025s); animation-duration: calc((var(--to) - var(--from)) * .025s);
     }
-    .cocktail:global(.in) :is(.palace, .title, .rings, .first, .turn, .turn img, .last, .bokeh, .date, .details) { animation-play-state: running; }
+    .stage:global(.in) :is(.palace, .title, .rings, .first, .turn, .turn img, .last, .bokeh, .date, .details) { animation-play-state: running; }
 
     .palace { animation-name: approach; }
     .title { animation-name: rise; }
@@ -187,6 +202,11 @@
        the whole sheet as one enormous layer. */
     @keyframes across { from { left: 0; } to { left: -500%; } }
     @keyframes down { from { top: 0; } to { top: -500%; } }
+
+    /* Someone using the keyboard gets the last picture at once, not a button that is still on its way. */
+    @supports not (animation-timeline: view()) {
+      .stage:has(:global(:focus-visible)) :is(.palace, .title, .rings, .first, .turn, .turn img, .last, .bokeh, .date, .details) { animation: none; }
+    }
 
     /* Where the browser can tie motion to the scroll, the scene stays on screen and the guest plays it. */
     @supports (animation-timeline: view()) {

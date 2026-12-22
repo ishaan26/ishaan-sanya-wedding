@@ -23,15 +23,17 @@
 
 <style>
   .mark {
-    --disc: clamp(44px, 6.9svh, 66px); --h: calc(var(--disc) * .66); --at: calc(max(8px, env(safe-area-inset-top)) + var(--disc) / 2);
-    position: fixed; top: var(--at); left: 50%; translate: -50% -50%; pointer-events: none;
-    display: grid; place-items: center; opacity: 0; transition: opacity .4s var(--ease);
+    --disc: clamp(44px, 6.9svh, 66px); --h: calc(var(--disc) * .66); --top: max(8px, env(safe-area-inset-top)); --at: calc(var(--top) + var(--disc) / 2);
+    /* The box is always the size of the medallion, and never placed by a share of itself: while the monogram in it shrinks,
+       Safari would keep the share of the large one and leave it above the screen. */
+    position: fixed; top: var(--top); left: calc(50% - var(--disc) / 2); width: var(--disc); height: var(--disc); pointer-events: none;
+    display: grid; place-content: center; place-items: center; opacity: 0; transition: opacity .4s var(--ease);
   }
   .shown { opacity: 1; }
   .mark img { position: relative; height: var(--h); width: auto; max-width: none; }
   /* A medallion of the curtain's blue with the edge of the plaque, so flowers, lit stone and passing words never take it over. */
   .mark::before {
-    content: ''; position: absolute; left: 50%; top: 50%; height: calc(100% / .66); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+    content: ''; position: absolute; inset: 0; border-radius: 50%;
     border: 1.5px solid transparent;
     background: radial-gradient(circle at 50% 35%, #12306a, var(--midnight) 75%) padding-box,
       linear-gradient(125deg, #976018, #ffdc87 22%, #fff2c1 33%, #b5741b 55%, #ffe898 78%, #a86719) border-box;
@@ -39,7 +41,7 @@
   }
 
   /* Phones held sideways: in the corner, clear of the words in the middle. */
-  @media (max-height: 499.98px) { .mark { left: calc(max(10px, env(safe-area-inset-left)) + var(--disc) / 2); } }
+  @media (max-height: 499.98px) { .mark { left: max(10px, env(safe-area-inset-left)); } }
 
   @media (prefers-reduced-motion: reduce) { .mark { transition: none; } }
   @media (prefers-reduced-motion: no-preference) and (min-height: 500px) {

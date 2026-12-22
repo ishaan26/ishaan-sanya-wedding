@@ -17,10 +17,11 @@ The **monogram stays with the guest** (`Monogram.svelte`). It changes colour as 
 ### How the scenes join
 The end of `src/app.css` holds the one rule for this. Each `.scene` lies on top of the next, and its `.pin` stays on screen while the guest scrolls through it. For its last `--join` the next scene is already standing still behind it, and it gives way: by fading, or on the invitation by the curtain opening. `--long` is how far the guest scrolls through a scene, and `--from` and `--to` say when each thing moves. Both are in hundredths of a screen, except in the hall, where a move at 0 to 100 stands 60 + 3 times that far down. If you change a scene’s `--long`, keep its `.spot` (where its link lands) at a point where everything has arrived and nothing has begun to leave.
 
-- **Browsers that cannot tie motion to the scroll** show the scenes one below the other; the cocktail and wedding each play once.
+- **Browsers that cannot tie motion to the scroll** (iPhones before iOS 26 among them) show the scenes one below the other; the cocktail and wedding each play once. `arrive.js` starts them by adding the class `in`, so put it only on an element whose own `class` never changes: Svelte rewrites a changing one and the scene would stop.
 - **With reduced motion on**, everything is simply there, still.
 - **Screens under 500px high** show the invitation, the wedding and the closing still, without joins. Only the cover’s curtain still becomes the invitation’s.
 - **In all three of these cases** the monogram’s medallion shows whenever none of the large ones is on screen; on a phone held sideways it sits in the top left corner.
+- **If the page's script cannot run at all**, the same facts show in plain writing after six seconds. `vite.config.js` writes them into `index.html` from the event data.
 
 The rings are both 2 carat solitaires, modelled in `tools/rings.blend`. See [the art notes](tools/cocktail-art.md) for the Blender scripts, render settings and background prompts. The hall is real 3D in CSS: every piece has a depth (`--z`), and one animation (`walk`) moves the camera past them. See [the art notes](tools/wedding-art.md) for its pictures and prompts.
 
@@ -29,6 +30,8 @@ The rings are both 2 carat solitaires, modelled in `tools/rings.blend`. See [the
     npm run dev          # opens on this Mac
     npm run build        # makes dist/ (a plain folder of files)
     npm run preview      # shows dist/
+
+Before it goes out, look at it in Safari as well as Chrome, and on a phone held sideways. Automatic WebKit screenshots (Playwright) flatten the hall's 3D and hide mistakes in moving pieces; a video recording or a real iPhone shows the truth.
 
 ## Change something
 - **Date, time, place, map link:** `src/lib/event-data.js`, then `npm run build`.
