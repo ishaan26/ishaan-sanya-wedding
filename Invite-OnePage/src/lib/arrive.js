@@ -14,19 +14,40 @@ export const arrive = node => {
 // Someone moving through the page by keyboard can reach a scene's buttons before they are on screen: go to where they are.
 export const reveal = e => { if (e.target.matches(':focus-visible')) e.currentTarget.closest('.scene').querySelector('.spot').scrollIntoView(); };
 
-// The link on the cover: an unhurried way through the garden to the invitation. Any touch, wheel or key takes over from it.
+// Too far to glide: the place opens over this one, in a circle from the link (app.css). Where the browser cannot do that,
+// it is a plain jump.
+const leap = async (link, to, hash) => {
+  const go = () => { scrollTo({ top: scrollY + to.getBoundingClientRect().top, behavior: 'instant' }); location.assign(hash); };
+  if (!document.startViewTransition) return go();
+  // Fetch its pictures first, so the circle does not open on an empty hall. A slow connection is not kept waiting.
+  const pictures = [...to.closest('.scene').querySelectorAll('img')];
+  pictures.forEach(img => { img.loading = 'eager'; });
+  await Promise.race([Promise.allSettled(pictures.map(img => img.decode())), new Promise(done => setTimeout(done, 800))]);
+  const box = link.getBoundingClientRect(), x = box.left + box.width / 2, y = box.top + box.height / 2;
+  const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  for (const [name, px] of Object.entries({ x, y, r })) document.documentElement.style.setProperty(`--leap-${name}`, `${px}px`);
+  document.startViewTransition(go);
+};
+
+// Every link to a place further down: an unhurried glide there, so each scene on the way can be seen.
+// Any touch, wheel or key takes over from it.
 export const travel = e => {
-  if (!scrolls || e.metaKey || e.ctrlKey || e.shiftKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const from = scrollY, way = document.querySelector(e.currentTarget.hash).getBoundingClientRect().top;
+  if (e.metaKey || e.ctrlKey || e.shiftKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const link = e.currentTarget, { hash } = link, to = document.querySelector(hash);
+  const from = scrollY, way = to.getBoundingClientRect().top, screens = Math.abs(way) / innerHeight;
   e.preventDefault();
+  if (screens > 5) return leap(link, to, hash);
+  const time = Math.max(5000, screens * 1600); // about 1.6s a screen
   let t0, going = true;
-  const stop = () => { going = false; hands.forEach(h => removeEventListener(h, stop)); };
   const hands = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+  const stop = () => { going = false; hands.forEach(h => removeEventListener(h, stop)); };
   hands.forEach(h => addEventListener(h, stop, { passive: true }));
   requestAnimationFrame(function step(now) {
     if (!going) return;
-    const k = Math.min(1, (now - (t0 ??= now)) / 5000);
+    const k = Math.min(1, (now - (t0 ??= now)) / time);
     scrollTo({ top: from + way * (1 - Math.cos(Math.PI * k)) / 2, behavior: 'instant' });
-    if (k < 1) requestAnimationFrame(step); else stop();
+    if (k < 1) return requestAnimationFrame(step);
+    stop();
+    location.assign(hash); // as a plain link would: the address, and where Tab goes next
   });
 };

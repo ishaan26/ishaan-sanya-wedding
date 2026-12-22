@@ -86,4 +86,11 @@ a { color: inherit; }
     }
   }
 }
+/* A long way down, from a link (arrive.js): this screen draws nearer and dims, and the other opens over it. */
+::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; animation-duration: 1.4s; animation-timing-function: cubic-bezier(.65, 0, .35, 1); animation-fill-mode: both; }
+::view-transition-old(root) { animation-name: leap-away; transform-origin: var(--leap-x) var(--leap-y); }
+::view-transition-new(root) { animation-name: leap-open; }
+@keyframes leap-away { to { transform: scale(1.12); filter: brightness(.45); } }
+@keyframes leap-open { from { clip-path: circle(0 at var(--leap-x) var(--leap-y)); } to { clip-path: circle(var(--leap-r) at var(--leap-x) var(--leap-y)); } }
+
 @keyframes give-way { from { opacity: 1; } to { opacity: 0; pointer-events: none; } }

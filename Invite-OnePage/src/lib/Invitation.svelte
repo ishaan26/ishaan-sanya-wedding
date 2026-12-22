@@ -1,5 +1,5 @@
 <script>
-  import { reveal } from './arrive.js';
+  import { reveal, travel } from './arrive.js';
 
   // The one invitation, for both celebrations. The ring of roses has opened on this curtain; the family's words and the two
   // dates stand on it, and then it parts on the first evening, which is already waiting behind it.
@@ -29,7 +29,7 @@
 
       <nav class="programme" aria-label="The celebrations" onfocusin={reveal}>
         {#each events as ev (ev.id)}
-          <a href="#{ev.id}" aria-label="{ev.title}, {ev.day} at {ev.time}">
+          <a href="#{ev.id}" onclick={travel} aria-label="{ev.title}, {ev.day} at {ev.time}">
             <span class="day"><span class="num">{ev.num}</span>{ev.month.slice(0, 3)}</span>
             <span class="what"><span class="name">{ev.title}</span>{ev.weekday}, {ev.time}</span>
             <svg viewBox="0 0 36 14" width="26" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
