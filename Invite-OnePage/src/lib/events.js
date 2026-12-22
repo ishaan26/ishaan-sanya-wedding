@@ -21,6 +21,7 @@ export const family = {
   hosts: 'Anu and Rajesh Goel',
   invite: 'joyfully invite you to celebrate the wedding of their son', // the couple's names finish the sentence
   couple: ['Ishaan', 'Sanya'],
+  before: 'Shalini and Sanjay Goel', // sign the closing above the hosts
   with: 'Sarthak & Akshita, Tushar and Saksham', // sign the closing with the hosts
 };
 export const cocktail = { ...pick('cocktail'), title: 'Cocktail & Ring Ceremony' };

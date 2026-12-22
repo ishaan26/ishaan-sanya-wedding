@@ -10,7 +10,7 @@
       <img class="crest" data-monogram src="art/IS_logo.svg#closing" alt="Ishaan and Sanya" width="1969" height="2965" loading="lazy" decoding="async">
     </div>
     <p class="cap">We look forward to celebrating with you.</p>
-    <p class="who">{family.hosts}</p>
+    <p class="who">{family.before}<br>{family.hosts}</p>
     <p class="with">{family.with}</p>
   </div>
 </footer>
@@ -28,7 +28,7 @@
   .ring { position: absolute; inset: 0; width: 100%; height: 100%; }
   .crest { position: relative; width: 29%; height: auto; }
   .cap { text-wrap: balance; margin-top: clamp(.9rem, 4svh, 2.2rem); font-size: clamp(1.25rem, 2.9svh, 1.6rem); line-height: 1.15; }
-  .who { font-size: clamp(1.9rem, min(8.4vw, 6svh), 3.4rem); line-height: 1.05; margin-top: 2svh; }
+  .who { font-size: clamp(min(1.9rem, 8.4vw), min(8.4vw, 6svh), 3.4rem); line-height: 1.05; margin-top: 2svh; }
   .with { text-wrap: balance; margin-top: .9svh; font-size: clamp(1.15rem, 2.8svh, 1.6rem); line-height: 1.2; color: var(--on-gold); }
 
   /* The same slow turn as on the cover. */
