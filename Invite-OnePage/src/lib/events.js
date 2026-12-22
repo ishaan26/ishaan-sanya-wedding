@@ -23,6 +23,8 @@ export const cocktail = {
 };
 export const wedding = {
   ...pick('wedding'),
+  blessings: [['Smt. Saroj Goel', 'Late Sh. V.G. Goel'], ['Sh. M.L. Garg', 'Smt. Krishna Garg']],
+  hosts: 'Anu and Rajesh Goel',
   title: 'Ishaan & Sanya',
   lead: 'The Wedding of',
 };

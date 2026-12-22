@@ -6,12 +6,12 @@ Svelte 5 + Vite. Not published: it is a preview until the family says it goes li
 ## What the guest sees
 1. The couple’s monogram inside a ring of roses, with their names and dates below. Scrolling through the ring reveals the courtyard and links to both celebrations.
 2. Velvet curtains part on two linked rings in a palace at night. The rings turn on the table, still linked, while the palace falls out of focus, and stop with the 6 inside his ring and the time, place and buttons beside it. It is one section and one take.
-3. Gilded doors open onto a painted lakeside palace. A rose and jasmine garland frames the 9. Scroll on or choose “Venue & time” to reveal the address, directions, calendar and countdown.
+3. An ivory palace hall at night. The families’ invitation stands in its first arch: the grandparents’ blessings, Anu and Rajesh Goel, then the couple’s names. As the walk begins, the families’ lines rise away and the names stay. The walls are dressed with garlands of jasmine, tuberose and roses, and flower strings hang from the ceiling. Scrolling walks the guest between open doors and under four carved arches, past lanterns and candles towards a starry sky, with the names in sight all the way, to a jasmine garland around the 9 with the address, directions, calendar and countdown. “Venue & time” goes straight there.
 4. The monogram and a closing message from Anu & Rajesh Goel.
 
 The whole cocktail section is `src/lib/CocktailScene.svelte`. Its first styles are the last picture; `--from` and `--to` say when each thing moves, from 0 (curtains closed) to 100 (everything in place). The rings are both 2 carat solitaires, modelled in `tools/rings.blend`. See [the art notes](tools/cocktail-art.md) for the Blender scripts, render settings and background prompts.
 
-The wedding scene lives in `src/lib/WeddingScene.svelte`. The `--from` and `--to` values place each movement on one timeline. The Wedding link lands at 40% with the doors open. Short screens show the details immediately.
+The wedding scene lives in `src/lib/WeddingScene.svelte`. It is a real 3D hall in CSS: every piece has a depth (`--z`), and one animation (`walk`) moves the camera past them. The `--from` and `--to` values place each movement on one timeline. The families’ lines are part of that scene and come from `events.js`; with reduced motion, on very short screens and in browsers that cannot tie motion to the scroll, they stand in a still first arch above the last one. The Wedding link lands on the finished invitation; in browsers that play the walk by themselves, it lands at the start of it. Screens under 500px high show the finished invitation at once, without the walk. See [the art notes](tools/wedding-art.md) for the pictures and prompts.
 Browsers that cannot tie motion to the scroll play each scene once instead. With reduced motion on, everything is simply there, still.
 
 ## Look at it
@@ -42,6 +42,6 @@ The build also works from any folder, because its paths are relative. For the li
 
     SITE_URL=https://example.com/invite/ npm run build
 
-The painted wedding scene uses `public/art/wedding/palace/`. It has three lake views, two sizes of doors and one transparent garland. The lake is an illustration. The map and calendar use the Ramgarh venue in the event data.
+The wedding hall uses `public/art/wedding/hall/`, made by `tools/hall.py`. Its flowers are cut from free photographs by `tools/flowers.py`. The hall is an illustration, not the venue. The map and calendar use the Ramgarh venue in the event data.
 
 The ring of roses and song come from the old site's `front` folder. The earlier wedding scene layers come from its `wedding` folder, `m` for phones and `a` for bigger screens. The two `floor.webp` pictures were retouched by `tools/floors.py` to fill holes other layers used to hide. `tools/art.py` cut the two cocktail garlands and made the wedding wall.

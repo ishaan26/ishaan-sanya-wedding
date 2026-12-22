@@ -27,7 +27,7 @@
     <Petals floating />
   </div>
 
-  <div class="breeze"><Petals courtyard /></div>
+  <div class="breeze"><Petals /></div>
 
   <div class="stage">
     <div class="pavilion" aria-hidden="true">
